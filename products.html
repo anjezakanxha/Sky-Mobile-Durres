@@ -707,66 +707,126 @@
    - Për të njëjtin model me memorie/çmim tjetër, shtoni variantin në emër.
    ===================================================================== */
 const products = [
+  
   //iPhone//
+  {
+  name: "iPhone 18 Pro E-SIM",
+  price: 109000,
+  img: "images/CategoryImages/iphone/18proesim.jpeg",
+  category: "telephones",
+  description: `📱 Apple iPhone 18 Pro – eSIM
+<br>✨ Ekran 6.3” Super Retina XDR OLED 120Hz ProMotion
+<br>🚀 Procesor Apple A20 Pro – 2nm
+<br>📸 Kamera kryesore 48MP Fusion me Variable Aperture
+<br>📷 Kamera Ultra Wide 48MP + Telephoto 48MP
+<br>🤳 Kamera Selfie 18MP Center Stage
+<br>🔋 Bateri 4288mAh
+<br>⚡ Karikim i shpejtë USB-C
+<br>💾 256GB
+<br>📲 Version eSIM Only
+<br>🤖 iOS 27 + Apple Intelligence + Siri AI
+<br>📡 5G + Wi-Fi 7 + Bluetooth 6
+<br>💧 Rezistencë ndaj ujit dhe pluhurit IP68
+<br>🔥 Fuqi e jashtëzakonshme, kamera e gjeneratës së re dhe teknologjia më e fundit Apple!`
+},
+  {
+  name: "iPhone 17 Pro Max E-SIM",
+  price: 101000,
+  img: "images/CategoryImages/iphone/17promaxesim.jpeg",
+  category: "telephones",
+  description: `📱 Apple iPhone 17 Pro Max – eSIM
+<br>✨ Ekran 6.9” Super Retina XDR OLED 120Hz ProMotion
+<br>🚀 Procesor Apple A19 Pro
+<br>📸 Kamera 48MP + 48MP + 48MP
+<br>🔍 Zoom optik deri në 8x
+<br>🤳 Kamera Selfie 18MP Center Stage
+<br>🔋 Autonomi e jashtëzakonshme
+<br>⚡ Karikim i shpejtë USB-C
+<br>💾 256GB 
+<br>📲 Version eSIM Only
+<br>🛡️ Ceramic Shield 2
+<br>💧 Rezistencë ndaj ujit dhe pluhurit IP68
+<br>🤖 Apple Intelligence
+<br>🔥 Teknologji e gjeneratës së fundit, performancë dhe elegancë pa kompromis!`
+},{
+  name: "iPhone 17 Pro Max SIM Fizik",
+  price: 115000,
+  img: "images/CategoryImages/iphone/17promaxfizik.jpeg",
+  category: "telephones",
+  description: `📱 Apple iPhone 17 Pro Max – SIM Fizik
+<br>✨ Ekran 6.9” Super Retina XDR OLED 120Hz ProMotion
+<br>🚀 Procesor Apple A19 Pro
+<br>📸 Sistem kamerash 48MP + 48MP + 48MP
+<br>🔭 Zoom optik deri në 8x
+<br>🤳 Kamera Selfie 18MP Center Stage
+<br>🔋 Autonomi e përmirësuar për gjithë ditën
+<br>⚡ Karikim i shpejtë USB-C
+<br>💾 256GB 
+<br>📲 Nano-SIM + eSIM
+<br>🛡️ Ceramic Shield 2
+<br>💧 Rezistencë ndaj ujit dhe pluhurit IP68
+<br>🤖 Apple Intelligence
+<br>🔥 Fuqi maksimale, kamera fantastike dhe version me SIM fizike!`
+},
 {
   name: "iPhone 16 Pro Max",
-  price: 106000,
+  price: 72000,
   img: "images/CategoryImages/iphone/16promax.jpg",
   category: "telephones",
   description: `• Ekran 6.9" Super Retina XDR OLED, 120Hz<br>• Çip A18 Pro – performancë maksimale<br>• Kamera trefishtë 48MP + 48MP + 12MP, video 4K 120fps<br>• Kamera selfie 12MP me Autofokus<br>• Face ID, Dynamic Island, USB-C<br>• Bateri me karikim të shpejtë<br>• Trup titani – rezistencë dhe elegancë<br>• iOS 18 – më inteligjent se kurrë më parë`
 },
 {
   name: "iPhone 16 Pro",
-  price: 99000,
+  price: 60000,
   img: "images/CategoryImages/iphone/16pro.jpg",
   category: "telephones",
   description: `• Ekran 6.3" Super Retina XDR OLED, 120Hz<br>• Çip A18 Pro – fuqi dhe efikasitet maksimal<br>• Kamera trefishtë 48MP + 48MP + 12MP, video 4K 120fps<br>• Kamera selfie 12MP me Autofokus<br>• Dynamic Island, Face ID, USB-C<br>• Trup titani, dizajn premium<br>• Bateri me karikim të shpejtë<br>• iOS 18 – funksione të avancuara dhe AI i integruar`
 },
 {
   name: "iPhone 16",
-  price: 76000,
+  price: 68000,
   img: "images/CategoryImages/iphone/16.jpg",
   category: "telephones",
   description: `• Ekran 6.1" Super Retina XDR OLED<br>• Çip A18 – performancë e shpejtë dhe efikase<br>• Kamera dyfishtë 48MP + 12MP, video 4K<br>• Kamera selfie 12MP me Night Mode<br>• Face ID, Dynamic Island, USB-C<br>• Trup alumini, rezistencë ndaj ujit IP68<br>• Bateri me karikim të shpejtë<br>• iOS 18 – inteligjencë artificiale e përmirësuar`
 },
 {
   name: "iPhone 14 Pro Max",
-  price: 59000,
+  price: 45000,
   img: "images/CategoryImages/iphone/14promax.jpg",
   category: "telephones",
   description: `• Ekran 6.7" Super Retina XDR OLED, 120Hz (ProMotion)<br>• Çip A16 Bionic – fuqi dhe efikasitet maksimal<br>• Kamera trefishtë 48MP + 12MP + 12MP, video 4K/ProRes<br>• Kamera selfie 12MP me Autofokus<br>• Dynamic Island, Face ID, Always-On Display<br>• Trup çeliku inox, mbrojtje Ceramic Shield<br>• Bateri 4323mAh me karikim të shpejtë<br>• iOS 16, përditësueshëm në iOS 18`
 },
 {
   name: "iPhone 14 Pro",
-  price: 49000,
+  price: 40000,
   img: "images/CategoryImages/iphone/14pro.jpg",
   category: "telephones",
   description: `• Ekran 6.1" Super Retina XDR OLED, 120Hz (ProMotion)<br>• Çip A16 Bionic – performancë e lartë dhe efikasitet<br>• Kamera trefishtë 48MP + 12MP + 12MP, video 4K/ProRes<br>• Kamera selfie 12MP me Autofokus<br>• Dynamic Island, Face ID, Always-On Display<br>• Trup çeliku inox, mbrojtje Ceramic Shield<br>• Bateri 3200mAh me karikim të shpejtë<br>• iOS 16, përditësueshëm në iOS 18`
 },
 {
   name: "iPhone 14",
-  price: 42000,
+  price: 33000,
   img: "images/CategoryImages/iphone/14.jpg",
   category: "telephones",
   description: `• Ekran 6.1" Super Retina XDR OLED<br>• Çip A15 Bionic – 5-core GPU, performancë e përmirësuar<br>• Kamera dyfishtë 12MP + 12MP me Night Mode<br>• Kamera selfie 12MP me Autofokus<br>• Face ID, rezistencë ndaj ujit IP68<br>• Trup alumini dhe mbrojtje Ceramic Shield<br>• Bateri 3279mAh me karikim të shpejtë<br>• iOS 16, përditësueshëm në iOS 18`
 },
 {
   name: "iPhone 13 Pro Max",
-  price: 47000,
+  price: 39000,
   img: "images/CategoryImages/iphone/13promax.jpg",
   category: "telephones",
   description: `• Ekran 6.7" Super Retina XDR OLED, 120Hz (ProMotion)<br>• Çip A15 Bionic – 5-core GPU për grafikë të avancuar<br>• Kamera trefishtë 12MP + 12MP + 12MP, video 4K/ProRes<br>• Kamera selfie 12MP me Night Mode<br>• Face ID, rezistencë ndaj ujit IP68<br>• Trup çeliku inox, mbrojtje Ceramic Shield<br>• Bateri 4352mAh me karikim të shpejtë<br>• iOS 15, përditësueshëm në iOS 18`
 },
 {
   name: "iPhone 13 Pro",
-  price: 40000,
+  price: 32000,
   img: "images/CategoryImages/iphone/13pro.jpg",
   category: "telephones",
   description: `• Ekran 6.1" Super Retina XDR OLED, 120Hz (ProMotion)<br>• Çip A15 Bionic – 5-core GPU, performancë e fuqishme<br>• Kamera trefishtë 12MP + 12MP + 12MP, video 4K/ProRes<br>• Kamera selfie 12MP me Night Mode<br>• Face ID, rezistencë ndaj ujit IP68<br>• Trup çeliku inox, mbrojtje Ceramic Shield<br>• Bateri 3095mAh me karikim të shpejtë<br>• iOS 15, përditësueshëm në iOS 18`
 },
 {
   name: "iPhone 13",
-  price: 31000,
+  price: 27000,
   img: "images/CategoryImages/iphone/13.jpg",
   category: "telephones",
   description: `• Ekran 6.1" Super Retina XDR OLED<br>• Çip A15 Bionic – 4-core GPU, performancë e qëndrueshme<br>• Kamera dyfishtë 12MP + 12MP me Night Mode dhe Cinematic Mode<br>• Kamera selfie 12MP me Smart HDR 4<br>• Face ID, rezistencë ndaj ujit IP68<br>• Trup alumini dhe mbrojtje Ceramic Shield<br>• Bateri 3240mAh me karikim të shpejtë<br>• iOS 15, përditësueshëm në iOS 18`
@@ -780,14 +840,14 @@ const products = [
 },
 {
   name: "iPhone 12 Pro",
-  price: 31000,
+  price: 27000,
   img: "images/CategoryImages/iphone/12pro.jpg",
   category: "telephones",
   description: `• Ekran 6.1" Super Retina XDR OLED<br>• Çip A14 Bionic – efikasitet dhe fuqi e lartë<br>• Kamera trefishtë 12MP + 12MP + 12MP me LiDAR Scanner, video 4K Dolby Vision<br>• Kamera selfie 12MP me Night Mode<br>• Face ID, rezistencë ndaj ujit IP68<br>• Trup çeliku inox, mbrojtje Ceramic Shield<br>• Bateri 2815mAh me karikim të shpejtë<br>• iOS 14, përditësueshëm në iOS 18`
 },
 {
   name: "iPhone 12",
-  price: 23000,
+  price: 20000,
   img: "images/CategoryImages/iphone/12.jpg",
   category: "telephones",
   description: `• Ekran 6.1" Super Retina XDR OLED<br>• Çip A14 Bionic – performancë e lartë dhe efikasitet energjie<br>• Kamera dyfishtë 12MP + 12MP me Night Mode dhe Deep Fusion<br>• Kamera selfie 12MP me Night Mode<br>• Face ID, rezistencë ndaj ujit IP68<br>• Trup alumini dhe mbrojtje Ceramic Shield<br>• Bateri 2815mAh me karikim të shpejtë<br>• iOS 14, përditësueshëm në iOS 18`
@@ -796,10 +856,25 @@ const products = [
   //Samsung//
 {
   name: "Samsung Galaxy S25 Ultra",
-  price: 79999,
+  price: 76000,
   img: "images/CategoryImages/Samsung/S25ULTRA.jpg",
   category: "telephones",
-  description: `• Ekran 6.9" Dynamic AMOLED 2X, 120Hz<br>• Procesor Snapdragon 8 Elite for Galaxy<br>• Kamera kryesore 200MP + 50MP + 50MP + 10MP<br>• Kamera selfie 12MP<br>• Bateri 5000mAh me karikim 45W<br>• S Pen i integruar<br>• Android 15 me One UI 7<br>• Kornizë titanium, dizajn premium`
+  description: `Samsung Galaxy S25 Ultra 📱
+<br>✨ Ekran 6.9” Dynamic AMOLED 2X QHD+ 120Hz
+<br>🚀 Procesor Snapdragon 8 Elite for Galaxy
+<br>📸 Kamera kryesore 200MP me OIS
+<br>📷 Kamera Ultra Wide 50MP
+<br>🔭 Kamera Telephoto 50MP + 10MP
+<br>🤳 Kamera Selfie 12MP
+<br>🔍 Zoom optik 3x / 5x dhe deri në 100x Space Zoom
+<br>🔋 Bateri 5000mAh
+<br>⚡ Karikim i shpejtë 45W
+<br>💾 12GB RAM /512GB
+<br>✏️ S Pen i integruar
+<br>🤖 Galaxy AI + Gemini
+<br>💧 Rezistencë ndaj ujit dhe pluhurit IP68
+<br>🛡️ Titanium Frame + Gorilla Armor 2
+<br>🔥 Performancë ekstreme, kamera profesionale dhe teknologjia më e avancuar Samsung!`
 },
   {
   name: "Samsung M07",
@@ -820,46 +895,14 @@ const products = [
 },
 {
   name: "Samsung Galaxy S24 Ultra",
-  price: 72000,
+  price: 62000,
   img: "images/CategoryImages/Samsung/S24ULTRA.jpg",
   category: "telephones",
   description: `• Ekran 6.8" Dynamic AMOLED 2X, 120Hz<br>• Procesor Snapdragon 8 Gen 3<br>• Kamera 200MP + 50MP + 12MP + 10MP<br>• Kamera selfie 12MP<br>• Bateri 5000mAh me karikim 45W<br>• S Pen i integruar<br>• Android 15 me One UI 7<br>• Kornizë titanium, dizajn premium`
 },
-{
-  name: "Samsung Galaxy S23 Ultra",
-  price: 55000,
-  img: "images/CategoryImages/Samsung/S23ULTRA.jpg",
-  category: "telephones",
-  description: `• Ekran 6.8" Dynamic AMOLED 2X, 120Hz<br>• Procesor Snapdragon 8 Gen 2<br>• Kamera 200MP + 12MP + 10MP + 10MP<br>• Kamera selfie 12MP<br>• Bateri 5000mAh me karikim 45W<br>• S Pen i integruar<br>• Android 13 me One UI 5<br>• Dizajn premium, rezistencë IP68`
-},
-{
-  name: "Samsung Galaxy S22 Ultra",
-  price: 42000,
-  img: "images/CategoryImages/Samsung/S22ULTRA.jpg",
-  category: "telephones",
-  description: `• Ekran 6.8" Dynamic AMOLED 2X, 120Hz<br>• Procesor Snapdragon 8 Gen 1<br>• Kamera 108MP + 12MP + 10MP + 10MP<br>• Kamera selfie 40MP<br>• Bateri 5000mAh me karikim 45W<br>• S Pen i integruar<br>• Android 13 me One UI 5<br>• Dizajn premium, rezistencë IP68`
-},
-{
-  name: "Samsung Galaxy A56",
-  price: 29500,
-  img: "images/CategoryImages/Samsung/A56.jpg",
-  category: "telephones",
-  description: `• Ekran 6.7" FHD+ Super AMOLED, 120Hz<br>• Procesor Exynos 1580 – performancë e qëndrueshme<br>• Kamera trefishtë 50MP + 12MP + 5MP<br>• Kamera selfie 12MP<br>• Bateri 5000mAh me karikim të shpejtë 45W<br>• IP67 rezistencë ndaj ujit dhe pluhurit<br>• Android 15 me One UI 7<br>• Dizajn elegant, sensor nën ekran, mbështetje 5G`
-},
-{
-  name: "Samsung Galaxy A36",
-  price: 26000,
-  img: "images/CategoryImages/Samsung/A36.jpg",
-  category: "telephones",
-  description: `• Ekran 6.7" FHD+ Super AMOLED, 120Hz<br>• Procesor Snapdragon 6 Gen 3 – performancë e qëndrueshme<br>• Kamera trefishtë 50MP + 8MP + 5MP<br>• Kamera selfie 12MP<br>• Bateri 5000mAh me karikim të shpejtë 45W<br>• IP67 rezistencë ndaj ujit dhe pluhurit<br>• Android 15 me One UI 7<br>• Stereo speaker, dizajn i hollë dhe modern`
-},
-{
-  name: "Samsung Galaxy A26",
-  price: 19900,
-  img: "images/CategoryImages/Samsung/A26.jpg",
-  category: "telephones",
-  description: `• Ekran 6.7" Super AMOLED FHD+, 120Hz<br>• Procesor Exynos 1380 – performancë e qëndrueshme<br>• Kamera trefishtë 50MP + 8MP + 2MP<br>• Kamera selfie 13MP<br>• Bateri 5000mAh me karikim të shpejtë 25W<br>• IP67 rezistencë ndaj ujit dhe pluhurit<br>• Android 15 me One UI 7<br>• Stereo speaker, lexues gishtash anësor`
-},
+
+
+
 {
   name: "Samsung Galaxy A18",
   price: 18500,
@@ -867,13 +910,7 @@ const products = [
   category: "telephones",
   description: `✨ Ekran 6.7” Super AMOLED FHD+<br>🚀 Procesor Octa-Core deri në 2.4GHz<br>📸 Kamera kryesore 50MP + Ultra Wide 5MP + Macro 2MP<br>🤳 Kamera Selfie 13MP<br>🔋 Bateri 5000mAh<br>⚡ Karikim i shpejtë 25W<br>💾 4GB RAM / 128GB memorie<br>💧 Rezistencë ndaj ujit dhe pluhurit IP64<br>📲 NFC + Fingerprint<br>🛡️ Corning Gorilla Glass 3<br>🔥 Dizajn elegant, ekran fantastik dhe performancë për çdo ditë!`
 },
-{
-  name: "Samsung Galaxy A06",
-  price: 9000,
-  img: "images/CategoryImages/Samsung/A06.jpg",
-  category: "telephones",
-  description: `• Ekran 6.7" HD+ 90Hz<br>• Procesor Helio G85<br>• Kamera 50MP + 2MP<br>• Kamera selfie 8MP<br>• Bateri 5000mAh me karikim të shpejtë 25W<br>• Android 14<br>• Lexues gishtash anësor, mbështetje për microSD`
-},
+
 
   //Skuterat//
 {
