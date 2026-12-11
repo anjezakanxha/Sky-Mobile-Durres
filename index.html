@@ -513,7 +513,7 @@
     .xmas-section {
       position: relative;
       max-width: 1200px;
-      margin: 2rem auto 3rem;
+      margin: 0 auto 3rem;
       padding: 2rem 1rem 1.5rem;
       background: radial-gradient(circle at 20% 0%, #2b0b0b 0%, #141414 55%, #0d1f12 100%);
       border-radius: 24px;
@@ -725,6 +725,18 @@
   </div>
 
   <main class="main-content">
+    <!-- Seksioni Hero -->
+    <div class="hero">
+      <video autoplay muted loop playsinline preload="metadata" poster="images/hero-fallback.jpg">
+        <source src="images/3946219-uhd_4096_2160_25fps.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-content">
+        <h1>Mirësevini në Dyqanin SKY Mobile</h1>
+        <p>Zbuloni telefonat më të fundit, pajisjet dhe skuterat.<br>Pagesë me keste me NOA & IUTE Credit!</p>
+        <a href="products.html" class="btn">Bli Tani</a>
+      </div>
+    </div>
+
     <!-- Ofertat e Krishtlindjeve – sllajdshou -->
     <section class="xmas-section" id="krishtlindje" aria-roledescription="carousel" aria-label="Ofertat e Krishtlindjeve">
       <h2 class="xmas-title">🎄 Ofertat e <span>Krishtlindjeve</span> 🎅</h2>
@@ -741,17 +753,6 @@
 
       <a href="products.html" class="btn">🎁 Shiko të Gjitha Ofertat</a>
     </section>
-    <!-- Seksioni Hero -->
-    <div class="hero">
-      <video autoplay muted loop playsinline preload="metadata" poster="images/hero-fallback.jpg">
-        <source src="images/3946219-uhd_4096_2160_25fps.mp4" type="video/mp4" />
-      </video>
-      <div class="hero-content">
-        <h1>Mirësevini në Dyqanin SKY Mobile</h1>
-        <p>Zbuloni telefonat më të fundit, pajisjet dhe skuterat.<br>Pagesë me keste me NOA & IUTE Credit!</p>
-        <a href="products.html" class="btn">Bli Tani</a>
-      </div>
-    </div>
 
     <!-- Kategoritë e Zgjedhura -->
     <section id="featured-categories">
@@ -943,15 +944,33 @@
 
 
     // ---------- Sllajdshoui i Krishtlindjeve ----------
-    // Fotot: images/santa1 ... images/santa11
-    // Nëse fotot nuk janë .jpg, faqja provon vetë .jpeg, .png dhe .webp
+    // Fotot gjenden VETË: images/santa1, santa2, santa3 ... derisa një numër të mungojë.
+    // Për të shtuar një foto të re, thjesht vendoseni në dosje me numrin e radhës (p.sh. santa12).
+    // Formatet që provohen: .jpg, .jpeg, .png, .webp
     const XMAS_FOLDER = 'images/';
-    const XMAS_COUNT = 11;
+    const XMAS_PREFIX = 'santa';
     const XMAS_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+    const XMAS_MAX = 100;              // kufiri i sigurisë
     const XMAS_LINK = 'products.html'; // ku të çojë klikimi mbi foto
     const XMAS_INTERVAL = 4000;        // sa milisekonda qëndron çdo foto
 
+    // Provon formatet një nga një; kthen adresën e fotos ose null nëse nuk ekziston
+    function findImage(number) {
+      return new Promise(resolve => {
+        let i = 0;
+        const probe = new Image();
+        probe.onload = () => resolve(probe.src);
+        probe.onerror = () => {
+          i++;
+          if (i < XMAS_EXTENSIONS.length) probe.src = `${XMAS_FOLDER}${XMAS_PREFIX}${number}.${XMAS_EXTENSIONS[i]}`;
+          else resolve(null);
+        };
+        probe.src = `${XMAS_FOLDER}${XMAS_PREFIX}${number}.${XMAS_EXTENSIONS[0]}`;
+      });
+    }
+
     function initXmasSlider() {
+      const section = document.getElementById('krishtlindje');
       const track = document.getElementById('xmas-track');
       const dotsBox = document.getElementById('xmas-dots');
       const slider = document.getElementById('xmas-slider');
@@ -961,30 +980,18 @@
       const dots = [];
       let current = 0;
       let timer = null;
+      section.hidden = true; // shfaqet sapo gjendet fotoja e parë
 
-      for (let i = 1; i <= XMAS_COUNT; i++) {
+      function addSlide(src, number) {
         const slide = document.createElement('div');
         slide.className = 'slide';
         slide.setAttribute('role', 'group');
-        slide.setAttribute('aria-label', `${i} nga ${XMAS_COUNT}`);
 
         const link = document.createElement('a');
         link.href = XMAS_LINK;
-
         const img = document.createElement('img');
-        img.alt = `Oferta e Krishtlindjeve ${i}`;
-        img.loading = i <= 2 ? 'eager' : 'lazy';
-        let extIndex = 0;
-        img.src = `${XMAS_FOLDER}santa${i}.${XMAS_EXTENSIONS[extIndex]}`;
-        img.addEventListener('error', () => {
-          extIndex++;
-          if (extIndex < XMAS_EXTENSIONS.length) {
-            img.src = `${XMAS_FOLDER}santa${i}.${XMAS_EXTENSIONS[extIndex]}`;
-          } else {
-            removeSlide(slide); // fotoja nuk u gjet – sllajdi hiqet
-          }
-        });
-
+        img.src = src;
+        img.alt = `Oferta e Krishtlindjeve ${number}`;
         link.appendChild(img);
         slide.appendChild(link);
         track.appendChild(slide);
@@ -992,25 +999,25 @@
 
         const dot = document.createElement('button');
         dot.type = 'button';
-        dot.setAttribute('aria-label', `Shko te sllajdi ${i}`);
-        dot.addEventListener('click', () => { goTo(slides.indexOf(slide)); restart(); });
+        dot.setAttribute('aria-label', `Shko te fotoja ${slides.length}`);
+        const index = slides.length - 1;
+        dot.addEventListener('click', () => { goTo(index); restart(); });
         dotsBox.appendChild(dot);
         dots.push(dot);
-      }
 
-      function removeSlide(slide) {
-        const idx = slides.indexOf(slide);
-        if (idx === -1) return;
-        slides.splice(idx, 1);
-        dots.splice(idx, 1)[0].remove();
-        slide.remove();
-        if (slides.length === 0) {
-          document.getElementById('krishtlindje').style.display = 'none';
-          stop();
-          return;
+        slides.forEach((s, i) => s.setAttribute('aria-label', `${i + 1} nga ${slides.length}`));
+
+        if (slides.length === 1) {
+          section.hidden = false;
+          goTo(0);
+          start();
+        } else {
+          goTo(current); // përditëson pikat
         }
-        if (current >= slides.length) current = 0;
-        goTo(current);
+        const multiple = slides.length > 1;
+        document.getElementById('xmas-prev').hidden = !multiple;
+        document.getElementById('xmas-next').hidden = !multiple;
+        dotsBox.hidden = !multiple;
       }
 
       function goTo(index) {
@@ -1024,19 +1031,17 @@
       }
 
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function start() { if (!reduceMotion && !timer) timer = setInterval(() => goTo(current + 1), XMAS_INTERVAL); }
+      function start() { if (!reduceMotion && !timer && slides.length > 1) timer = setInterval(() => goTo(current + 1), XMAS_INTERVAL); }
       function stop()  { clearInterval(timer); timer = null; }
       function restart() { stop(); start(); }
 
       document.getElementById('xmas-prev').addEventListener('click', () => { goTo(current - 1); restart(); });
       document.getElementById('xmas-next').addEventListener('click', () => { goTo(current + 1); restart(); });
 
-      // Ndalon kur klienti mban miun sipër ose kur skeda nuk shihet
       slider.addEventListener('mouseenter', stop);
       slider.addEventListener('mouseleave', start);
       document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
 
-      // Rrëshqitje me gisht në telefon
       let touchX = null;
       slider.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; stop(); }, { passive: true });
       slider.addEventListener('touchend', e => {
@@ -1047,15 +1052,20 @@
         start();
       });
 
-      // Shigjetat e tastierës
       slider.setAttribute('tabindex', '0');
       slider.addEventListener('keydown', e => {
         if (e.key === 'ArrowLeft')  { goTo(current - 1); restart(); }
         if (e.key === 'ArrowRight') { goTo(current + 1); restart(); }
       });
 
-      goTo(0);
-      start();
+      // Gjen fotot me radhë: santa1, santa2, ... ndalon te numri i parë që mungon
+      (async () => {
+        for (let n = 1; n <= XMAS_MAX; n++) {
+          const src = await findImage(n);
+          if (!src) break;
+          addSlide(src, n);
+        }
+      })();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
