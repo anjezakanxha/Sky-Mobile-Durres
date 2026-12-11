@@ -2,8 +2,10 @@
 <html lang="sq">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SKY Mobile Durres - Produktet</title>
+  <meta name="description" content="Telefona, tableta, laptopë, skuterë elektrikë, orë inteligjente dhe aksesorë në SKY Mobile Durres. Pagesë me keste me NOA dhe IUTE Credit." />
+  <link rel="icon" href="logo.jpg" />
   <style>
     :root {
       --primary: #111;
@@ -12,6 +14,8 @@
       --accent2: #ff9d00;
       --light: #f5f5f5;
       --dark: #222;
+      --danger: #e74c3c;
+      --header-h: 140px;
     }
     * {
       margin: 0;
@@ -19,12 +23,19 @@
       box-sizing: border-box;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
+    html { scroll-behavior: smooth; }
+    [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
     body {
       background: linear-gradient(120deg, var(--light) 0%, #e0e0e0 100%);
       color: var(--dark);
       min-height: 100vh;
       line-height: 1.6;
+      display: flex;
+      flex-direction: column;
     }
+    img { max-width: 100%; }
+
+    /* ---------- Header ---------- */
     header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
       color: #fff;
@@ -47,11 +58,16 @@
     }
     .logo {
       height: 80px;
+      width: auto;
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
     }
     .store-title {
+      display: block;
       font-size: 2rem;
-      margin: 0;
+      font-weight: bold;
+      line-height: 1.2;
+      color: #fff;
+      text-decoration: none;
       text-shadow: 0 2px 4px rgba(0,0,0,0.2);
       letter-spacing: 2px;
     }
@@ -79,7 +95,7 @@
     .basket-icon {
       position: relative;
       display: inline-block;
-      margin-left: 1rem;
+      margin-left: 0.5rem;
     }
     .basket-count {
       position: absolute;
@@ -88,15 +104,20 @@
       background: var(--accent);
       color: white;
       border-radius: 50%;
-      width: 20px;
+      min-width: 20px;
       height: 20px;
+      padding: 0 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 0.8rem;
       font-weight: bold;
     }
+
+    /* ---------- Layout ---------- */
     .container {
+      flex: 1;
+      width: 100%;
       max-width: 1200px;
       margin: 2rem auto;
       padding: 0 1rem;
@@ -121,87 +142,61 @@
       background: linear-gradient(90deg, var(--primary), var(--accent2));
       border-radius: 2px;
     }
-    .products-section {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-    .product-card {
-      background: #181818;
-      border-radius: 18px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
-      padding: 1.5rem;
+    .basket-container .section-title { color: #fff; }
+
+    /* ---------- Filters ---------- */
+    .category-filters {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: transform 0.2s, box-shadow 0.2s;
-      position: relative;
-      overflow: hidden;
-      border: 2px solid #232323;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
     }
-    .product-card:hover {
-      transform: translateY(-5px) scale(1.03);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.28);
-      border-color: var(--accent2);
-    }
-    .product-card img {
-      width: 90%;
-      height: auto;
-      max-height: 180px;
-      object-fit: contain;
-      border-radius: 10px;
-      margin-bottom: 1rem;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-      border: 1px solid #232323;
-      background: #222;
-      padding: 5px;
-    }
-    .product-card h3 {
-      margin: 0.5rem 0 0.25rem 0;
-      font-size: 1.2rem;
-      color: var(--accent2);
-      text-align: center;
-      letter-spacing: 1px;
-    }
-    .product-card p {
-      margin: 0.25rem 0;
-      color: #e0e0e0;
+    .chip {
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: 2px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-weight: 600;
       font-size: 0.95rem;
-      text-align: center;
-    }
-    .product-price {
-      font-weight: bold;
-      font-size: 1.3rem;
-      color: var(--accent2);
-      margin: 0.5rem 0;
-    }
-    .buy-btn {
-      margin-top: 1rem;
-      padding: 0.7rem 1.5rem;
-      background: linear-gradient(90deg, var(--primary) 60%, var(--accent2) 100%);
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      font-weight: bold;
       cursor: pointer;
-      transition: background 0.2s;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      text-decoration: none;
-      display: inline-block;
-      letter-spacing: 1px;
-      font-size: 1rem;
-      width: 100%;
-      text-align: center;
+      transition: all 0.2s ease;
     }
-    .buy-btn:hover {
-      background: linear-gradient(90deg, var(--accent2) 60%, var(--primary) 100%);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    .chip:hover { border-color: var(--accent2); color: var(--accent2); }
+    .chip.active {
+      background: var(--primary);
+      color: var(--accent2);
+      border-color: var(--primary);
+    }
+    #searchBar {
+      display: block;
+      margin: 1rem auto;
+      padding: 0.8rem 1.5rem;
+      width: 100%;
+      max-width: 500px;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      font-size: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      background: #181818;
+      color: #fff;
+    }
+    #searchBar::placeholder { color: #aaa; }
+    #searchBar:focus {
+      outline: none;
+      border-color: var(--accent2);
+      box-shadow: 0 0 0 3px rgba(255,157,0,0.25);
+    }
+    .results-count {
+      text-align: center;
+      color: #555;
+      font-size: 0.95rem;
     }
     .select-multiple {
       display: flex;
       justify-content: center;
-      margin: 2rem 0;
+      margin: 1.5rem 0 0.5rem;
       gap: 1rem;
       flex-wrap: wrap;
     }
@@ -222,52 +217,199 @@
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
-    .clear-btn {
-      background: linear-gradient(90deg, #e74c3c 60%, #c0392b 100%);
+    .clear-btn { background: linear-gradient(90deg, #e74c3c 60%, #c0392b 100%); }
+    .clear-btn:hover { background: linear-gradient(90deg, #c0392b 60%, #e74c3c 100%); }
+
+    /* ---------- Products ---------- */
+    .products-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
     }
-    .clear-btn:hover {
-      background: linear-gradient(90deg, #c0392b 60%, #e74c3c 100%);
-    }
-    #searchBar {
-      display: block;
-      margin: 1rem auto;
-      padding: 0.8rem 1.5rem;
-      width: 80%;
-      max-width: 500px;
-      border: 2px solid var(--primary);
-      border-radius: 6px;
-      font-size: 1rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    .product-card {
       background: #181818;
-      color: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #232323;
     }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.28);
+      border-color: var(--accent2);
+    }
+    .product-card.selected { border-color: var(--accent); }
+    .product-card img {
+      width: 90%;
+      height: 180px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      border: 1px solid #232323;
+      background: #222;
+      padding: 5px;
+    }
+    .product-card h3 {
+      margin: 0.5rem 0 0.25rem 0;
+      font-size: 1.2rem;
+      color: var(--accent2);
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    .product-desc {
+      margin: 0.25rem 0;
+      color: #e0e0e0;
+      font-size: 0.95rem;
+      text-align: left;
+      width: 100%;
+      flex: 1;
+    }
+    .product-price {
+      font-weight: bold;
+      font-size: 1.3rem;
+      color: var(--accent2);
+      margin: 0.75rem 0 0.5rem;
+    }
+    .select-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #e0e0e0;
+      cursor: pointer;
+      user-select: none;
+    }
+    .select-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .buy-btn {
+      margin-top: 1rem;
+      padding: 0.7rem 1.5rem;
+      background: linear-gradient(90deg, var(--primary) 60%, var(--accent2) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      letter-spacing: 1px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    .buy-btn:hover,
+    .buy-btn:focus-visible {
+      background: linear-gradient(90deg, var(--accent2) 60%, var(--primary) 100%);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+    }
+
+    /* ---------- Basket ---------- */
     .basket-container {
       background: #181818;
       border-radius: 12px;
       box-shadow: 0 4px 24px rgba(0,0,0,0.18);
       padding: 2rem;
-      margin-top: 2rem;
+      margin-top: 3rem;
       color: #e0e0e0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .basket-table {
       width: 100%;
+      min-width: 600px;
       margin-bottom: 1.5rem;
       border-collapse: collapse;
     }
     .basket-table th, .basket-table td {
-      border-bottom: 1px solid #232323;
+      border-bottom: 1px solid #2e2e2e;
       padding: 1rem;
       text-align: left;
+      vertical-align: middle;
     }
     .basket-table th {
       background: #232323;
       color: var(--accent2);
       font-weight: 600;
     }
+    .basket-table .num { text-align: right; white-space: nowrap; }
     .total-row td {
       font-weight: bold;
       color: var(--accent2);
       border-top: 2px solid var(--accent2);
+      border-bottom: none;
+      font-size: 1.2rem;
+    }
+    .basket-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .basket-item img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      border-radius: 5px;
+      background: #222;
+      flex-shrink: 0;
+    }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .qty-value {
+      min-width: 1.5rem;
+      text-align: center;
+      font-weight: bold;
+    }
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #444;
+      background: var(--primary);
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+    .remove-btn {
+      background: var(--danger);
+      color: white;
+      border: none;
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .remove-btn:hover { background: #c0392b; }
+    .empty-basket {
+      text-align: center;
+      padding: 2rem;
+      color: #aaa;
       font-size: 1.2rem;
     }
     .checkout-btn {
@@ -292,48 +434,22 @@
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(37,211,102,0.3);
     }
-    .qty-control {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+    [hidden] { display: none !important; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
-    .qty-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: none;
-      background: var(--primary);
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .remove-btn {
-      background: #e74c3c;
-      color: white;
-      border: none;
-      padding: 0.3rem 0.8rem;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: background 0.2s;
-    }
-    .remove-btn:hover {
-      background: #c0392b;
-    }
-    .empty-basket {
-      text-align: center;
-      padding: 2rem;
-      color: #777;
-      font-size: 1.2rem;
-    }
+
+    /* ---------- Contact ---------- */
     .contact-options {
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
-      margin-top: 2rem;
+      margin-top: 3rem;
     }
     .contact-option {
       display: flex;
@@ -367,13 +483,44 @@
     .whatsapp .contact-icon { background: var(--accent); }
     .call .contact-icon { background: var(--accent2); }
     .instagram .contact-icon { background: #e1306c; }
-    .contact-text {
-      flex-grow: 1;
-    }
+    .contact-text { flex-grow: 1; }
     .contact-text h3 {
       color: var(--accent2);
       margin-bottom: 0.3rem;
     }
+
+    /* ---------- Toast ---------- */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      left: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+      z-index: 1000;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      font-weight: 600;
+      max-width: 360px;
+      animation: fadeInOut 3s forwards;
+    }
+    .toast.error { background: var(--danger); }
+    @keyframes fadeInOut {
+      0%   { opacity: 0; transform: translateY(20px); }
+      10%  { opacity: 1; transform: translateY(0); }
+      90%  { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(20px); }
+    }
+
+    /* ---------- Footer ---------- */
     footer {
       background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
       color: #fff;
@@ -408,142 +555,137 @@
       font-size: 1rem;
       opacity: 0.9;
     }
+
     @media (max-width: 768px) {
-      .header-content {
-        flex-direction: column;
-        gap: 1rem;
-      }
-      .store-title {
-        font-size: 1.8rem;
-      }
-      nav {
-        gap: 0.8rem;
-      }
-      .products-section {
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      }
-      .select-multiple {
-        flex-direction: column;
-        align-items: center;
-      }
-      .action-btn {
-        width: 100%;
-        max-width: 300px;
-      }
+      header { position: relative; }
+      .header-content { flex-direction: column; gap: 1rem; }
+      .logo { height: 60px; }
+      .store-title { font-size: 1.8rem; }
+      nav { gap: 0.8rem; }
+      .products-section { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+      .select-multiple { flex-direction: column; align-items: center; }
+      .action-btn { width: 100%; max-width: 300px; }
+      .basket-container { padding: 1.25rem; }
     }
     @media (max-width: 480px) {
-      .product-card {
-        padding: 1rem;
-      }
-      .basket-table th, 
-      .basket-table td {
-        padding: 0.7rem;
-        font-size: 0.9rem;
-      }
-      .section-title {
-        font-size: 1.7rem;
-      }
+      nav { gap: 0.3rem 0.6rem; }
+      nav a { font-size: 1rem; }
+      .product-card { padding: 1rem; }
+      .basket-table th,
+      .basket-table td { padding: 0.7rem; font-size: 0.9rem; }
+      .section-title { font-size: 1.7rem; }
+      .chip { font-size: 0.85rem; padding: 0.4rem 0.9rem; }
+      .footer-links { flex-direction: column; gap: 1rem; }
+      .toast-container { align-items: stretch; }
+      .toast { max-width: none; }
     }
-    @keyframes fadeInOut {
-      0% { opacity: 0; transform: translateY(20px); }
-      10% { opacity: 1; transform: translateY(0); }
-      90% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(20px); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="header-content">
-      <img src="images/logo.jpg" alt="SKY Mobile Durres Logo" class="logo">
+      <a href="index.html"><img src="logo.jpg" alt="Logoja e SKY Mobile Durres" class="logo"></a>
       <div>
-        <h1 class="store-title">SKY Mobile Durres</h1>
+        <a href="index.html" class="store-title">SKY Mobile Durres</a>
         <nav>
           <a href="index.html">Kryefaqja</a>
-          <a href="products.html" class="active">Produktet</a>
           <a href="index.html#featured-categories">Kategoritë</a>
+          <a href="products.html" class="active" aria-current="page">Produktet</a>
           <a href="about.html">Rreth Nesh</a>
           <a href="contact.html">Kontakt</a>
-          <a href="products.html#b-container">Shporta <span class="basket-icon">🛒<span id="basket-count" class="basket-count">0</span></span></a>
+          <a href="#b-container" aria-label="Shporta">Shporta <span class="basket-icon" aria-hidden="true">🛒<span id="basket-count" class="basket-count">0</span></span></a>
         </nav>
       </div>
     </div>
   </header>
 
-  <div class="container">
-    <h2 class="section-title">Produktet Tona</h2>
-    
+  <main class="container">
+    <h1 class="section-title">Produktet Tona</h1>
+
+    <div class="category-filters" id="category-filters" role="group" aria-label="Filtro sipas kategorisë">
+      <!-- Butonat e kategorive krijohen nga JavaScript -->
+    </div>
+
+    <input type="search" id="searchBar" placeholder="Kërko produkte..." aria-label="Kërko produkte" autocomplete="off">
+    <p class="results-count" id="results-count" aria-live="polite"></p>
+
     <div class="select-multiple">
-      <button class="action-btn" onclick="addSelectedToBasket()">Shto të Përzgjedhurit në Shportë</button>
-      <button class="action-btn clear-btn" onclick="clearSelections()">Pastro Përzgjedhjet</button>
+      <button type="button" class="action-btn" id="add-selected-btn">Shto të Përzgjedhurit në Shportë</button>
+      <button type="button" class="action-btn clear-btn" id="clear-selected-btn">Pastro Përzgjedhjet</button>
     </div>
-    
-    <input type="text" id="searchBar" placeholder="Kërko produkte..." oninput="filterProducts()">
-    
+
     <div class="products-section" id="products-list">
-      <!-- Produktet do të shfaqen këtu -->
+      <!-- Produktet shfaqen këtu -->
     </div>
-    
-    <div class="basket-container" id="b-container">
+
+    <section class="basket-container" id="b-container">
       <h2 class="section-title">Shporta Juaj</h2>
-      <table class="basket-table" id="basket-table">
-        <thead>
-          <tr>
-            <th>Produkti</th>
-            <th>Çmimi</th>
-            <th>Sasia</th>
-            <th>Nëntotali</th>
-            <th>Veprimi</th>
-          </tr>
-        </thead>
-        <tbody id="basket-body">
-          <!-- Artikujt e shportës do të shfaqen këtu -->
-        </tbody>
-        <tfoot>
-          <tr class="total-row">
-            <td colspan="3">Totali</td>
-            <td id="basket-total">0 Lek</td>
-            <td></td>
-          </tr>
-        </tfoot>
-      </table>
-      
-      <div id="empty-basket" class="empty-basket">
-        Shporta juaj është e zbrazët. Shtoni disa produkte!
+      <div class="table-wrap" id="basket-table-wrap">
+        <table class="basket-table" id="basket-table">
+          <thead>
+            <tr>
+              <th scope="col">Produkti</th>
+              <th scope="col" class="num">Çmimi</th>
+              <th scope="col">Sasia</th>
+              <th scope="col" class="num">Nëntotali</th>
+              <th scope="col"><span class="visually-hidden">Veprimi</span></th>
+            </tr>
+          </thead>
+          <tbody id="basket-body">
+            <!-- Artikujt e shportës shfaqen këtu -->
+          </tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td colspan="3">Totali</td>
+              <td id="basket-total" class="num">0 Lekë</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
       </div>
-      
-      <a href="#" class="checkout-btn" id="checkout-btn">Vazhdo në Blerje</a>
-    </div>
-    
-    <div class="contact-options">
+
+      <div id="empty-basket" class="empty-basket">
+        Shporta juaj është bosh. Shtoni disa produkte!
+      </div>
+
+      <a href="checkout.html" class="checkout-btn" id="checkout-btn">Vazhdo te Porosia</a>
+    </section>
+
+    <section class="contact-options">
       <h2 class="section-title">Na Kontaktoni</h2>
-      
-      <a href="#" class="contact-option whatsapp">
-        <div class="contact-icon">✆</div>
+
+      <a href="https://wa.me/355698199816" target="_blank" rel="noopener noreferrer" class="contact-option whatsapp">
+        <div class="contact-icon" aria-hidden="true">✆</div>
         <div class="contact-text">
           <h3>WhatsApp</h3>
           <p>+355 69 819 9816</p>
         </div>
       </a>
-      
+
       <a href="tel:+355698199816" class="contact-option call">
-        <div class="contact-icon">📞</div>
+        <div class="contact-icon" aria-hidden="true">📞</div>
         <div class="contact-text">
           <h3>Telefononi</h3>
           <p>+355 69 819 9816</p>
         </div>
       </a>
-      
-      <a href="https://www.instagram.com/sky_mobile.dr/?hl=en" target="_blank" class="contact-option instagram">
-        <div class="contact-icon">📷</div>
+
+      <a href="https://www.instagram.com/sky_mobile.dr/" target="_blank" rel="noopener noreferrer" class="contact-option instagram">
+        <div class="contact-icon" aria-hidden="true">📷</div>
         <div class="contact-text">
           <h3>Instagram</h3>
           <p>@sky_mobile.dr</p>
         </div>
       </a>
-    </div>
-  </div>
-  
+    </section>
+  </main>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
   <footer>
     <div class="footer-content">
       <div class="footer-links">
@@ -554,37 +696,47 @@
         <a href="#">Politika e Privatësisë</a>
         <a href="#">Kushtet e Shërbimit</a>
       </div>
-      <p class="copyright">&copy; 2025 SKY Mobile Durres. Të gjitha të drejtat e rezervuara.</p>
+      <p class="copyright">&copy; <span id="year">2026</span> SKY Mobile Durres. Të gjitha të drejtat e rezervuara.</p>
     </div>
   </footer>
-  
+
   <script>
+/* =====================================================================
+   LISTA E PRODUKTEVE
+   - Çdo produkt duhet të ketë EMËR UNIK (shporta i dallon sipas emrit).
+   - Për të njëjtin model me memorie/çmim tjetër, shtoni variantin në emër.
+   ===================================================================== */
 const products = [
-  { name: "iPhone 16 Pro Max",
-   price: 106000, 
-   img: "images/CategoryImages/iphone/16promax.jpg", 
-   category: "telephones",
-   description: `• Ekran 6.9\" Super Retina XDR OLED, 120Hz<br>• Çip A19 Pro – performancë maksimale<br>• Kamera trefishtë 48MP + 12MP + 12MP, video 8K<br>• Kamera selfie 12MP me Autofokus<br>• Face ID, Dynamic Island, USB-C<br>• Bateri 4800mAh me karikim të shpejtë<br>• Trup titani – rezistencë dhe elegancë<br>• iOS 18 – më inteligjent se kurrë më parë` },
-  
-  {name: "iPhone 16 Pro",
+  //iPhone//
+{
+  name: "iPhone 16 Pro Max",
+  price: 106000,
+  img: "images/CategoryImages/iphone/16promax.jpg",
+  category: "telephones",
+  description: `• Ekran 6.9" Super Retina XDR OLED, 120Hz<br>• Çip A18 Pro – performancë maksimale<br>• Kamera trefishtë 48MP + 48MP + 12MP, video 4K 120fps<br>• Kamera selfie 12MP me Autofokus<br>• Face ID, Dynamic Island, USB-C<br>• Bateri me karikim të shpejtë<br>• Trup titani – rezistencë dhe elegancë<br>• iOS 18 – më inteligjent se kurrë më parë`
+},
+{
+  name: "iPhone 16 Pro",
   price: 99000,
   img: "images/CategoryImages/iphone/16pro.jpg",
   category: "telephones",
-  description: `• Ekran 6.3" Super Retina XDR OLED, 120Hz<br>• Çip A19 Pro – fuqi dhe efikasitet maksimal<br>• Kamera trefishtë 48MP + 12MP + 12MP, video 8K<br>• Kamera selfie 12MP me Autofokus<br>• Dynamic Island, Face ID, USB-C<br>• Trup titani, dizajn premium<br>• Bateri 4450mAh me karikim të shpejtë<br>• iOS 18 – funksione të avancuara dhe AI i integruar`
-  },
-  {
+  description: `• Ekran 6.3" Super Retina XDR OLED, 120Hz<br>• Çip A18 Pro – fuqi dhe efikasitet maksimal<br>• Kamera trefishtë 48MP + 48MP + 12MP, video 4K 120fps<br>• Kamera selfie 12MP me Autofokus<br>• Dynamic Island, Face ID, USB-C<br>• Trup titani, dizajn premium<br>• Bateri me karikim të shpejtë<br>• iOS 18 – funksione të avancuara dhe AI i integruar`
+},
+{
   name: "iPhone 16",
   price: 76000,
   img: "images/CategoryImages/iphone/16.jpg",
   category: "telephones",
-  description: `• Ekran 6.1" Super Retina XDR OLED<br>• Çip A18 – performancë e shpejtë dhe efikase<br>• Kamera dyfishtë 48MP + 12MP, video 4K<br>• Kamera selfie 12MP me Night Mode<br>• Face ID, Dynamic Island, USB-C<br>• Trup alumini, rezistencë ndaj ujit IP68<br>• Bateri 3877mAh me karikim të shpejtë<br>• iOS 18 – inteligjencë artificiale e përmirësuar`
-},{
+  description: `• Ekran 6.1" Super Retina XDR OLED<br>• Çip A18 – performancë e shpejtë dhe efikase<br>• Kamera dyfishtë 48MP + 12MP, video 4K<br>• Kamera selfie 12MP me Night Mode<br>• Face ID, Dynamic Island, USB-C<br>• Trup alumini, rezistencë ndaj ujit IP68<br>• Bateri me karikim të shpejtë<br>• iOS 18 – inteligjencë artificiale e përmirësuar`
+},
+{
   name: "iPhone 14 Pro Max",
   price: 59000,
   img: "images/CategoryImages/iphone/14promax.jpg",
   category: "telephones",
   description: `• Ekran 6.7" Super Retina XDR OLED, 120Hz (ProMotion)<br>• Çip A16 Bionic – fuqi dhe efikasitet maksimal<br>• Kamera trefishtë 48MP + 12MP + 12MP, video 4K/ProRes<br>• Kamera selfie 12MP me Autofokus<br>• Dynamic Island, Face ID, Always-On Display<br>• Trup çeliku inox, mbrojtje Ceramic Shield<br>• Bateri 4323mAh me karikim të shpejtë<br>• iOS 16, përditësueshëm në iOS 18`
-},{
+},
+{
   name: "iPhone 14 Pro",
   price: 49000,
   img: "images/CategoryImages/iphone/14pro.jpg",
@@ -611,7 +763,8 @@ const products = [
   img: "images/CategoryImages/iphone/13pro.jpg",
   category: "telephones",
   description: `• Ekran 6.1" Super Retina XDR OLED, 120Hz (ProMotion)<br>• Çip A15 Bionic – 5-core GPU, performancë e fuqishme<br>• Kamera trefishtë 12MP + 12MP + 12MP, video 4K/ProRes<br>• Kamera selfie 12MP me Night Mode<br>• Face ID, rezistencë ndaj ujit IP68<br>• Trup çeliku inox, mbrojtje Ceramic Shield<br>• Bateri 3095mAh me karikim të shpejtë<br>• iOS 15, përditësueshëm në iOS 18`
-},{
+},
+{
   name: "iPhone 13",
   price: 31000,
   img: "images/CategoryImages/iphone/13.jpg",
@@ -640,13 +793,13 @@ const products = [
   description: `• Ekran 6.1" Super Retina XDR OLED<br>• Çip A14 Bionic – performancë e lartë dhe efikasitet energjie<br>• Kamera dyfishtë 12MP + 12MP me Night Mode dhe Deep Fusion<br>• Kamera selfie 12MP me Night Mode<br>• Face ID, rezistencë ndaj ujit IP68<br>• Trup alumini dhe mbrojtje Ceramic Shield<br>• Bateri 2815mAh me karikim të shpejtë<br>• iOS 14, përditësueshëm në iOS 18`
 },
 
-                                  //Samsung//
+  //Samsung//
 {
-  name:  "Samsung Galaxy S25 Ultra",
+  name: "Samsung Galaxy S25 Ultra",
   price: 79999,
   img: "images/CategoryImages/Samsung/S25ULTRA.jpg",
   category: "telephones",
-  description: `• Ekran 6.9" Dynamic AMOLED 2X, 120Hz<br>• Procesor Snapdragon 8 Gen 3<br>• Kamera kryesore 200MP + 50MP + 50MP + 12MP<br>• Kamera selfie 12MP<br>• Bateri 5000mAh me karikim 45W<br>• S Pen i integruar<br>• Android 15 me One UI 7<br>• Kornizë titanium, dizajn premium`
+  description: `• Ekran 6.9" Dynamic AMOLED 2X, 120Hz<br>• Procesor Snapdragon 8 Elite for Galaxy<br>• Kamera kryesore 200MP + 50MP + 50MP + 10MP<br>• Kamera selfie 12MP<br>• Bateri 5000mAh me karikim 45W<br>• S Pen i integruar<br>• Android 15 me One UI 7<br>• Kornizë titanium, dizajn premium`
 },
 {
   name: "Samsung Galaxy S24 Ultra",
@@ -668,35 +821,34 @@ const products = [
   img: "images/CategoryImages/Samsung/S22ULTRA.jpg",
   category: "telephones",
   description: `• Ekran 6.8" Dynamic AMOLED 2X, 120Hz<br>• Procesor Snapdragon 8 Gen 1<br>• Kamera 108MP + 12MP + 10MP + 10MP<br>• Kamera selfie 40MP<br>• Bateri 5000mAh me karikim 45W<br>• S Pen i integruar<br>• Android 13 me One UI 5<br>• Dizajn premium, rezistencë IP68`
-}
-,
+},
 {
   name: "Samsung Galaxy A56",
   price: 29500,
   img: "images/CategoryImages/Samsung/A56.jpg",
   category: "telephones",
-  description: `• Ekran 6.7" FHD+ Super AMOLED, 120Hz<br>• Procesor Exynos 1480 – performancë e qëndrueshme<br>• Kamera trefishtë 50MP + 12MP + 5MP<br>• Kamera selfie 32MP<br>• Bateri 5000mAh me karikim të shpejtë 45W<br>• IP67 rezistencë ndaj ujit dhe pluhurit<br>• Android 14, përditësueshëm në Android 15<br>• Dizajn elegant, sensor nën ekran, mbështetje 5G`
+  description: `• Ekran 6.7" FHD+ Super AMOLED, 120Hz<br>• Procesor Exynos 1580 – performancë e qëndrueshme<br>• Kamera trefishtë 50MP + 12MP + 5MP<br>• Kamera selfie 12MP<br>• Bateri 5000mAh me karikim të shpejtë 45W<br>• IP67 rezistencë ndaj ujit dhe pluhurit<br>• Android 15 me One UI 7<br>• Dizajn elegant, sensor nën ekran, mbështetje 5G`
 },
 {
   name: "Samsung Galaxy A36",
   price: 26000,
   img: "images/CategoryImages/Samsung/A36.jpg",
   category: "telephones",
-  description: `• Ekran 6.6" FHD+ Super AMOLED, 120Hz<br>• Procesor Snapdragon 6 Gen 1 – performancë e qëndrueshme<br>• Kamera trefishtë 50MP + 8MP + 5MP<br>• Kamera selfie 13MP<br>• Bateri 5000mAh me karikim të shpejtë 25W<br>• IP67 rezistencë ndaj ujit dhe pluhurit<br>• Android 14, përditësueshëm në Android 15<br>• Stereo speaker, dizajn i hollë dhe modern`
+  description: `• Ekran 6.7" FHD+ Super AMOLED, 120Hz<br>• Procesor Snapdragon 6 Gen 3 – performancë e qëndrueshme<br>• Kamera trefishtë 50MP + 8MP + 5MP<br>• Kamera selfie 12MP<br>• Bateri 5000mAh me karikim të shpejtë 45W<br>• IP67 rezistencë ndaj ujit dhe pluhurit<br>• Android 15 me One UI 7<br>• Stereo speaker, dizajn i hollë dhe modern`
 },
 {
   name: "Samsung Galaxy A26",
   price: 19900,
   img: "images/CategoryImages/Samsung/A26.jpg",
   category: "telephones",
-  description: `• Ekran 6.7" Super AMOLED FHD+, 120Hz<br>• Procesor Exynos 1380 – performancë e qëndrueshme<br>• Kamera trefishtë 50MP + 8MP + 2MP<br>• Kamera selfie 13MP<br>• Bateri 5000mAh me karikim të shpejtë 25W<br>• IP67 rezistencë ndaj ujit dhe pluhurit<br>• Android 14, përditësueshëm në Android 15<br>• Stereo speaker, lexues gishtash anësor`
+  description: `• Ekran 6.7" Super AMOLED FHD+, 120Hz<br>• Procesor Exynos 1380 – performancë e qëndrueshme<br>• Kamera trefishtë 50MP + 8MP + 2MP<br>• Kamera selfie 13MP<br>• Bateri 5000mAh me karikim të shpejtë 25W<br>• IP67 rezistencë ndaj ujit dhe pluhurit<br>• Android 15 me One UI 7<br>• Stereo speaker, lexues gishtash anësor`
 },
 {
   name: "Samsung Galaxy A16",
   price: 13000,
   img: "images/CategoryImages/Samsung/A16.jpg",
   category: "telephones",
-  description: `• Ekran 6.7" Super AMOLED FHD+, 90Hz<br>• Procesor Exynos 1330 – i përshtatshëm për përdorim të përditshëm<br>• Kamera trefishtë 50MP + 5MP + 2MP<br>• Kamera selfie 13MP<br>• Bateri 5000mAh me karikim të shpejtë 25W<br>• IP54 rezistencë ndaj ujit dhe pluhurit<br>• Android 14, me përditësime deri në Android 20<br>• Lexues gishtash anësor, mbështetje për microSD`
+  description: `• Ekran 6.7" Super AMOLED FHD+, 90Hz<br>• Procesor Exynos 1330 – i përshtatshëm për përdorim të përditshëm<br>• Kamera trefishtë 50MP + 5MP + 2MP<br>• Kamera selfie 13MP<br>• Bateri 5000mAh me karikim të shpejtë 25W<br>• IP54 rezistencë ndaj ujit dhe pluhurit<br>• Android 14, 6 përditësime të mëdha të Android<br>• Lexues gishtash anësor, mbështetje për microSD`
 },
 {
   name: "Samsung Galaxy A06",
@@ -705,7 +857,8 @@ const products = [
   category: "telephones",
   description: `• Ekran 6.7" HD+ 90Hz<br>• Procesor Helio G85<br>• Kamera 50MP + 2MP<br>• Kamera selfie 8MP<br>• Bateri 5000mAh me karikim të shpejtë 25W<br>• Android 14<br>• Lexues gishtash anësor, mbështetje për microSD`
 },
-                         //scooters//
+
+  //Skuterat//
 {
   name: "Lexgo L10",
   price: 21000,
@@ -725,35 +878,35 @@ const products = [
   price: 23000,
   img: "images/CategoryImages/Scooter/MOMODESIGNEvo9.jpg",
   category: "scooters",
-  description: `• Motor 400W, shpejtësi deri në 25 km/h<br>• Bateri 36V 7.5Ah – autonomi deri 25 km<br>• Rrota 8.5" me ajër<br>• Freno disk mbrapa + elektrik përpara<br>• Drita kthesash, dritë para dhe pas<br>• Ekran LED, NFC anti-vjedhje<br>• Peshë 15 kg, mbajtje deri 100 kg<br>• Palosje e shpejtë, 3 nivele shpejtësie`
+  description: `• Motor 400W, shpejtësi deri në 25 km/h<br>• Bateri 36V 7.5Ah – autonomi deri 25 km<br>• Rrota 8.5" me ajër<br>• Frenë disk mbrapa + elektrike përpara<br>• Drita kthesash, dritë para dhe pas<br>• Ekran LED, NFC anti-vjedhje<br>• Peshë 15 kg, mbajtje deri 100 kg<br>• Palosje e shpejtë, 3 nivele shpejtësie`
 },
 {
   name: "Xiaomi Electric Scooter 4",
   price: 39999,
   img: "images/CategoryImages/Scooter/Xiaomi4.jpg",
   category: "scooters",
-  description: `• Motor 300W (max 600W), shpejtësi 25 km/h<br>• Bateri 275Wh – autonomi deri 35 km<br>• Rrota 10" tubeless<br>• Freno E-ABS përpara + disk mbrapa<br>• 3 nivele shpejtësie, ngjitje deri 16%<br>• Pesha 15 kg, kapacitet 110 kg<br>• IP54 rezistent ndaj ujit dhe pluhurit<br>• Karikim 5 orë`
+  description: `• Motor 300W (max 600W), shpejtësi 25 km/h<br>• Bateri 275Wh – autonomi deri 35 km<br>• Rrota 10" tubeless<br>• Frenë E-ABS përpara + disk mbrapa<br>• 3 nivele shpejtësie, ngjitje deri 16%<br>• Pesha 15 kg, kapacitet 110 kg<br>• IP54 rezistent ndaj ujit dhe pluhurit<br>• Karikim 5 orë`
 },
 {
   name: "Kugoo G5",
   price: 48000,
   img: "images/CategoryImages/Scooter/KUGOOG5.jpg",
   category: "scooters",
-  description: `• Motor 500W, shpejtësi deri 35 km/h<br>• Bateri 48V 16Ah – autonomi deri 80 km<br>• Rrota 10" pneumatike, amortizatorë përpara dhe mbrapa<br>• Freno disk + elektrik<br>• Dritë para, pas dhe sinjalizues<br>• Ekran LCD, strukturë alumini çelik<br>• Pesha 23 kg, kapacitet 120 kg<br>• Karikim 5–6 orë, palosje e shpejtë`
+  description: `• Motor 500W, shpejtësi deri 35 km/h<br>• Bateri 48V 16Ah – autonomi deri 80 km<br>• Rrota 10" pneumatike, amortizatorë përpara dhe mbrapa<br>• Frenë disk + elektrike<br>• Dritë para, pas dhe sinjalizues<br>• Ekran LCD, strukturë alumini çelik<br>• Pesha 23 kg, kapacitet 120 kg<br>• Karikim 5–6 orë, palosje e shpejtë`
 },
 {
   name: "YouFs",
   price: 22000,
   img: "images/CategoryImages/Scooter/YouFs.jpg",
   category: "scooters",
-  description: `• Motor 350W, shpejtësi 30 km/h<br>• Bateri 36V 7.8–10.5Ah – autonomi 30–40 km<br>• Rrota 8.5"<br>• Freno E-ABS + disk mbrapa<br>• Dritë përpara dhe pas, klaks<br>• Bluetooth, app me lock dhe mod shpejtësie<br>• Karikim 4–6 orë, peshë 17 kg`
+  description: `• Motor 350W, shpejtësi 30 km/h<br>• Bateri 36V 7.8–10.5Ah – autonomi 30–40 km<br>• Rrota 8.5"<br>• Frenë E-ABS + disk mbrapa<br>• Dritë përpara dhe pas, bori<br>• Bluetooth, aplikacion me bllokim dhe mod shpejtësie<br>• Karikim 4–6 orë, peshë 17 kg`
 },
 {
   name: "FES01",
   price: 22000,
   img: "images/CategoryImages/Scooter/FES01.jpg",
   category: "scooters",
-  description: `• Motor 350W, shpejtësi 25 km/h<br>• Bateri 36V 7.8Ah – autonomi 25 km<br>• Goma 8.5" solide pa ajër<br>• Frenim disk mekanik<br>• Strukturë alumini, palosje e thjeshtë<br>• Kapacitet 120 kg<br>• IP65 rezistent ndaj ujit/pluhur<br>• Karikim 4 orë<br>• Modet ECO, Normal, Sport`
+  description: `• Motor 350W, shpejtësi 25 km/h<br>• Bateri 36V 7.8Ah – autonomi 25 km<br>• Goma 8.5" solide pa ajër<br>• Frenim disk mekanik<br>• Strukturë alumini, palosje e thjeshtë<br>• Kapacitet 120 kg<br>• IP65 rezistent ndaj ujit dhe pluhurit<br>• Karikim 4 orë<br>• Modet ECO, Normal, Sport`
 },
 {
   name: "Segway ZT3 Pro",
@@ -761,9 +914,10 @@ const products = [
   img: "images/CategoryImages/Scooter/SegwayZT3Pro.jpg",
   category: "scooters",
   description: `• Motor 1600W, shpejtësi 40 km/h<br>• Autonomi deri 70 km<br>• Suspension dyfish, amortizator përpara dhe pas<br>• Rrota 11" tubeless për terren të ashpër<br>• Frenë disk para dhe pas<br>• Kontroll traction TCS për stabilitet<br>• Pesha 29.7 kg, kapacitet 120 kg<br>• Karikim 4 orë<br>• Strukturë e fortë dhe dizajn profesional`
-}, 
-  //tablets//
-  {
+},
+
+  //Tabletët//
+{
   name: "Samsung Galaxy Tab A",
   price: 13000,
   img: "images/CategoryImages/tablets/GalaxyTabA.jpg",
@@ -775,21 +929,21 @@ const products = [
   price: 13500,
   img: "images/CategoryImages/tablets/GalaxyTabA7Lite.jpg",
   category: "tablets",
-  description: `• Ekran 8.7" TFT, 1340×800 px<br>• Procesor MediaTek Helio P22T<br>• RAM 3 GB / Memorie 32 GB + microSD<br>• Kamera: 8 MP prapa / 2 MP selfie<br>• Bateri 5100 mAh / Karikim i shpejtë 15 W<br>• Sistemi: Android 13 / One UI<br>• Portë: USB‑C + audio jack 3.5 mm<br>• Modeli LTE & Wi‑Fi<br>• Pesha 371 g / Alumini + xham<br>🟢 Praktike për fëmijë, shfletim, video`
+  description: `• Ekran 8.7" TFT, 1340×800 px<br>• Procesor MediaTek Helio P22T<br>• RAM 3 GB / Memorie 32 GB + microSD<br>• Kamera: 8 MP prapa / 2 MP selfie<br>• Bateri 5100 mAh / Karikim i shpejtë 15 W<br>• Sistemi: Android 13 / One UI<br>• Portë: USB‑C + audio jack 3.5 mm<br>• Modeli LTE & Wi‑Fi<br>• Pesha 371 g / Alumini + xham<br>🟢 Praktike për fëmijë, shfletim, video`
 },
 {
   name: "Samsung Galaxy Tab A9",
   price: 14500,
   img: "images/CategoryImages/tablets/GalaxyTabA9.jpg",
   category: "tablets",
-  description: `• Ekran: 8.7" TFT, 800×1340px<br>• Procesor: Helio G99<br>• RAM: 4GB / 8GB<br>• Memorie: 64GB / 128GB + microSD<br>• Kamera: 8MP + 2MP<br>• Bateri: 5100 mAh, karikim 15W<br>• Audio: Dolby Atmos stereo<br>• Sistemi: Android 13 (One UI 5.1)<br>• Porta: USB-C, 3.5mm jack<br>• Pesha: 332g<br>• Lidhje: Wi-Fi / LTE<br>✔ Tablet i hollë, praktik dhe i shpejtë për përdorim të përditshëm`
+  description: `• Ekran: 8.7" TFT, 800×1340px<br>• Procesor: Helio G99<br>• RAM: 4GB / 8GB<br>• Memorie: 64GB / 128GB + microSD<br>• Kamera: 8MP + 2MP<br>• Bateri: 5100 mAh, karikim 15W<br>• Audio: Dolby Atmos stereo<br>• Sistemi: Android 13 (One UI 5.1)<br>• Porta: USB-C, 3.5mm jack<br>• Pesha: 332g<br>• Lidhje: Wi-Fi / LTE<br>✔ Tablet i hollë, praktik dhe i shpejtë për përdorim të përditshëm`
 },
 {
   name: "Samsung Galaxy Tab A8",
   price: 19900,
   img: "images/CategoryImages/tablets/GalaxyTabA8.jpg",
   category: "tablets",
-  description: `• Ekran 10.5” FHD<br>• Procesor Unisoc T618<br>• RAM 4 GB<br>• Memorie 64 GB + microSD<br>• Kamera 8 MP + 5 MP selfie<br>• Bateri 7040 mAh, karikim 15 W<br>• 4 altoparlantë stereo me Dolby Atmos<br>• Android 13 + One UI Core<br>• USB-C, Wi‑Fi, Bluetooth 5.0<br>• Trup alumini, 508 g`
+  description: `• Ekran 10.5” FHD<br>• Procesor Unisoc T618<br>• RAM 4 GB<br>• Memorie 64 GB + microSD<br>• Kamera 8 MP + 5 MP selfie<br>• Bateri 7040 mAh, karikim 15 W<br>• 4 altoparlantë stereo me Dolby Atmos<br>• Android 13 + One UI Core<br>• USB-C, Wi‑Fi, Bluetooth 5.0<br>• Trup alumini, 508 g`
 },
 {
   name: "Samsung Galaxy Tab A9 Plus",
@@ -797,8 +951,8 @@ const products = [
   img: "images/CategoryImages/tablets/TabA9plus.jpg",
   category: "tablets",
   description: `• Ekran 11” TFT 1920×1200, 90Hz<br>• Procesor Snapdragon 695 5G<br>• RAM 4 GB<br>• Memorie 128GB + microSD<br>• Kamera 8 MP + 5 MP selfie<br>• Bateri 7040 mAh, karikim 15 W<br>• 4 altoparlantë stereo me Dolby Atmos<br>• Android 13 me One UI<br>• USB-C, jack 3.5 mm<br>• Pesha 490 g<br>✔ Performancë solide, multitasking i mirë<br>✔ Ideal për media dhe përdorim i përgjithshëm`
-}, 
-  {
+},
+{
   name: "Dooge U7",
   price: 6999,
   img: "images/CategoryImages/tablets/DoogeU7.jpg",
@@ -817,16 +971,16 @@ const products = [
   price: 9900,
   img: "images/CategoryImages/tablets/BlackviewTab70.jpg",
   category: "tablets",
-  description: `• Ekran 10.1” IPS, 1280×800 px<br>• Procesor Rockchip RK3562, 4×2.0 GHz<br>• RAM 4 GB<br>• Memorie 64 GB + microSD<br>• Kamera 8 MP / 5 MP<br>• Bateri 6580 mAh<br>• Android 14<br>• Wi-Fi 6, Bluetooth 5.0, USB-C<br>• Pesha 520 g<br>✔ Përditësime Android 14, bateri e fortë, Wi-Fi 6`
+  description: `• Ekran 10.1” IPS, 1280×800 px<br>• Procesor Rockchip RK3562, 4×2.0 GHz<br>• RAM 4 GB<br>• Memorie 64 GB + microSD<br>• Kamera 8 MP / 5 MP<br>• Bateri 6580 mAh<br>• Android 14<br>• Wi-Fi 6, Bluetooth 5.0, USB-C<br>• Pesha 520 g<br>✔ Android 14, bateri e fortë, Wi-Fi 6`
 },
-  {
+{
   name: "Modio M63 Kids Tablet",
   price: 6000,
   img: "images/CategoryImages/tablets/ModioM63.jpg",
   category: "tablets",
   description: `• Ekran 7” HD<br>• RAM 6 GB<br>• Memorie 128 GB<br>• Android 10<br>• Kamera dyfishe<br>• Bateri 3000 mAh<br>• Wi-Fi<br>• Pesha rreth 300 g<br>✔ I përshtatshëm për fëmijë, përdorim i thjeshtë dhe argëtues`
 },
-  {
+{
   name: "Modio M3 Kids Tablet",
   price: 6000,
   img: "images/CategoryImages/tablets/ModioM3.jpg",
@@ -847,80 +1001,80 @@ const products = [
   category: "tablets",
   description: `• Ekran 8” HD 1280×800 px<br>• Procesor MediaTek Helio A22, 4 bërthama 2.0 GHz<br>• RAM 2 GB<br>• Memorie 16 GB + microSD<br>• Kamera 5 MP / 2 MP<br>• Bateri 5100 mAh<br>• Android 9<br>• Wi-Fi, Bluetooth 5.0, Micro-USB<br>• Pesha 305 g<br>✔ Ideal për fëmijë dhe përdorim i përditshëm, ekran i ndritshëm`
 },
-    //laptops//
 
-    {
-  name: "Lenovo X240",
+  //Laptopët//
+{
+  name: "Lenovo X240 (8GB, 128GB SSD)",
   price: 16000,
   img: "images/CategoryImages/laptops/x240.jpeg",
   category: "laptops",
   description: `• Procesor Intel Gen4<br>• RAM 8 GB<br>• SSD 128 GB`
 },
 {
-  name: "Lenovo T480s",
+  name: "Lenovo T480s (i5 Gen8, 256GB SSD)",
   price: 25000,
   img: "images/CategoryImages/laptops/T480s.webp",
   category: "laptops",
   description: `• Procesor Intel i5 Gen8<br>• RAM 8 GB<br>• SSD 256 GB`
 },
-    {
-  name: "Lenovo T480s",
+{
+  name: "Lenovo T480s Touchscreen (i5 Gen8, 256GB SSD)",
   price: 27500,
   img: "images/CategoryImages/laptops/T480s.webp",
   category: "laptops",
-  description: `• Procesor Intel i5 Gen8<br>• RAM 8 GB<br>• SSD 256 GB •Touchscreen`
+  description: `• Procesor Intel i5 Gen8<br>• RAM 8 GB<br>• SSD 256 GB<br>• Ekran me prekje (Touchscreen)`
 },
 {
-  name: "Lenovo T460s / T17C (i5 Gen6)",
+  name: "Lenovo T460s / T17C (i5 Gen6, 128GB SSD)",
   price: 19000,
   img: "images/CategoryImages/laptops/T460s.jpeg",
   category: "laptops",
   description: `• Procesor Intel i5 Gen6<br>• RAM 8 GB<br>• SSD 128 GB`
 },
 {
-  name: "Lenovo T460s / T17C (i5 Gen6)",
+  name: "Lenovo T460s / T17C (i5 Gen6, 256GB SSD)",
   price: 20000,
   img: "images/CategoryImages/laptops/T460s.jpeg",
   category: "laptops",
   description: `• Procesor Intel i5 Gen6<br>• RAM 8 GB<br>• SSD 256 GB`
 },
 {
-  name: "Lenovo W541 / W540 / T540P (i7 Gen4)",
+  name: "Lenovo W541 / W540 / T540P (i7 Gen4, 128GB SSD)",
   price: 19000,
   img: "images/CategoryImages/laptops/w540.jpeg",
   category: "laptops",
   description: `• Procesor Intel i7 Gen4<br>• RAM 8 GB<br>• SSD 128 GB`
 },
 {
-  name: "Lenovo W541 / W540 / T540P (i7 Gen4)",
+  name: "Lenovo W541 / W540 / T540P (i7 Gen4, 180GB SSD)",
   price: 20000,
   img: "images/CategoryImages/laptops/w540.jpeg",
   category: "laptops",
   description: `• Procesor Intel i7 Gen4<br>• RAM 8 GB<br>• SSD 180 GB`
 },
 {
-  name: "Lenovo W541 / W540 / T540P (i7 Gen4)",
+  name: "Lenovo W541 / W540 / T540P (i7 Gen4, 256GB SSD)",
   price: 20500,
   img: "images/CategoryImages/laptops/w540.jpeg",
   category: "laptops",
   description: `• Procesor Intel i7 Gen4<br>• RAM 8 GB<br>• SSD 256 GB`
 },
 {
-  name: "Lenovo X1 Carbon (i7 Gen6)",
+  name: "Lenovo X1 Carbon (i7 Gen6, 128GB SSD)",
   price: 27500,
   img: "images/CategoryImages/laptops/X1Carbon.webp",
   category: "laptops",
   description: `• Procesor Intel i7 Gen6<br>• RAM 16 GB<br>• SSD 128 GB<br>• Ekran 14"`
 },
 {
-  name: "Lenovo X1 Carbon (i7 Gen6)",
+  name: "Lenovo X1 Carbon (i7 Gen6, 256GB SSD)",
   price: 29000,
   img: "images/CategoryImages/laptops/X1Carbon.webp",
   category: "laptops",
   description: `• Procesor Intel i7 Gen6<br>• RAM 16 GB<br>• SSD 256 GB<br>• Ekran 14"`
 },
 {
-  name: "Lenovo X1 Carbon (i5 Gen6)",
+  name: "Lenovo X1 Carbon (i5 Gen6, 256GB SSD)",
   price: 24500,
   img: "images/CategoryImages/laptops/X1Carbon.webp",
   category: "laptops",
@@ -947,33 +1101,34 @@ const products = [
   category: "laptops",
   description: `• Procesor Intel i7 2.2GHz quad-core<br>• RAM 16 GB<br>• SSD 256 GB<br>• Ekran 15"`
 },
-                  //smartwatches//
- {
+
+  //Orët inteligjente//
+{
+  // ⚠ KONTROLLONI ÇMIMIN: 93,000 Lekë duket gabim (ndoshta 9,300?)
   name: "Kieslect KR2",
   price: 93000,
   img: "images/CategoryImages/SmartWatches/KieslectKR2.jpg",
   category: "smartwatches",
-  description: `• Ekran 1.43" AMOLED, 466×466 px<br>• Dual-core, 60 FPS, kursim energjie<br>• Sensorë ritmi zemre dhe SpO₂ 3-në-1<br>• Monitorim 24/7: zemër, gjumë, stres<br>• 100+ modë sportive, thirrje Bluetooth 5.3<br>• Kontroll muzikor<br>• Bateri 360mAh deri 5 ditë përdorim<br>• 3 kurora digjitale, dizajn i rafinuar`
+  description: `• Ekran 1.43" AMOLED, 466×466 px<br>• Dual-core, 60 FPS, kursim energjie<br>• Sensorë ritmi zemre dhe SpO₂ 3-në-1<br>• Monitorim 24/7: zemër, gjumë, stres<br>• 100+ mode sportive, thirrje Bluetooth 5.3<br>• Kontroll muzikor<br>• Bateri 360mAh deri 5 ditë përdorim<br>• 3 kurora digjitale, dizajn i rafinuar`
 },
-
-  {
+{
   name: "Apple Watch Series 10 – 46mm",
   price: 37000,
-  img:  "images/CategoryImages/SmartWatches/AppleWatchSerie10.jpg",
+  img: "images/CategoryImages/SmartWatches/AppleWatchSerie10.jpg",
   category: "smartwatches",
-  description: `• Ekran 1.7\" OLED Retina, 2000 nits<br>• Çip S10, 64GB memorie, 1GB RAM<br>• Alumini ose Titanium, IP6X rezistent ndaj ujit dhe pluhurit<br>• Monitorim: ritëm zemre, gjumë, SpO₂, ECG, apnea<br>• Bateri 18–36 orë, karikim i shpejtë<br>• watchOS 11: wrist flick, përkthim, sensor temperature uji<br>• Përputhshmëri me iPhone XS e lart<br>🟢 Ekran më i madh dhe më ndritshëm<br>🟢 Funksione të avancuara për shëndetin<br>🟢 Lidhje e qëndrueshme me iPhone`
+  description: `• Ekran OLED Retina, deri 2000 nits<br>• Çip S10, 64GB memorie<br>• Alumini ose Titanium, rezistent ndaj ujit deri 50m dhe ndaj pluhurit (IP6X)<br>• Monitorim: ritëm zemre, gjumë, SpO₂, ECG, apnea<br>• Bateri deri 18 orë (36 orë në modalitet kursimi), karikim i shpejtë<br>• watchOS 11<br>• Përputhshmëri me iPhone XS e lart<br>🟢 Ekran më i madh dhe më i ndritshëm<br>🟢 Funksione të avancuara për shëndetin<br>🟢 Lidhje e qëndrueshme me iPhone`
 },
 {
   name: "Samsung Galaxy Watch 7 – 44mm",
   price: 18000,
-  img:  "images/CategoryImages/SmartWatches/Galaxy7.jpg",
+  img: "images/CategoryImages/SmartWatches/Galaxy7.jpg",
   category: "smartwatches",
-  description: `• Ekran 1.5” Super AMOLED, rezolucion 480×480<br>• Procesor Exynos W1000, 5-core<br>• RAM 2 GB, Memorie 32 GB<br>• Monitorim: EKG, presion gjaku, SpO₂, stres, gjumë<br>• Bateri 425 mAh, karikim wireless<br>• IP68 / 5ATM – rezistencë ndaj ujit dhe pluhurit<br>• GPS, Bluetooth 5.3, Wi-Fi, NFC<br>• One UI Watch, Wear OS 5<br>🟢 Performancë e lartë dhe shumë funksione për shëndetin<br>🟢 Dizajn premium me ekran të ndritshëm<br>🟢 Kompatibil me çdo telefon Android`
+  description: `• Ekran 1.5” Super AMOLED, rezolucion 480×480<br>• Procesor Exynos W1000, 5-core<br>• RAM 2 GB, Memorie 32 GB<br>• Monitorim: EKG, presion gjaku, SpO₂, stres, gjumë<br>• Bateri 425 mAh, karikim wireless<br>• IP68 / 5ATM – rezistencë ndaj ujit dhe pluhurit<br>• GPS, Bluetooth 5.3, Wi-Fi, NFC<br>• One UI Watch, Wear OS 5<br>🟢 Performancë e lartë dhe shumë funksione për shëndetin<br>🟢 Dizajn premium me ekran të ndritshëm<br>🟢 Kompatibil me telefonat Android`
 },
 {
   name: "Samsung Galaxy Watch Ultra – 47mm",
   price: 30000,
-  img:  "images/CategoryImages/SmartWatches/GalaxyUltra.jpg",
+  img: "images/CategoryImages/SmartWatches/GalaxyUltra.jpg",
   category: "smartwatches",
   description: `• Ekran 1.5” Super AMOLED, 3000 nits, safir kristal<br>• Procesor Exynos W1000 (5-core)<br>• RAM 2 GB, Memorie 32 GB<br>• Bateri 590 mAh – deri 100 orë modalitet i ulët<br>• Rezistencë MIL-STD-810H, IP68 & 10ATM<br>• Lidhje: GPS dy-frekuencash, Bluetooth 5.3, Wi-Fi, NFC<br>• Matje të avancuara: EKG, SpO₂, presion gjaku, VO₂ max, apnea gjumi<br>• Wear OS 5 me One UI Watch 6<br>🟢 Ideal për sporte ekstreme & eksplorime<br>🟢 Trup titani, buton veprimi i personalizueshëm<br>🟢 Ekran ultra i ndritshëm për çdo ambient`
 },
@@ -982,14 +1137,15 @@ const products = [
   price: 4000,
   img: "images/CategoryImages/SmartWatches/VokussG14Star.jpg",
   category: "smartwatches",
-  description: `• Ekran 1.27" IPS, 240×240 px<br>• Bluetooth 5.0<br>• Monitorim shëndeti, guida sportive<br>• Thirrje dhe SMS<br>• Dizajn i lehtë dhe elegant`
+  description: `• Ekran 1.27" IPS, 240×240 px<br>• Bluetooth 5.0<br>• Monitorim shëndeti, udhëzues sportiv<br>• Thirrje dhe SMS<br>• Dizajn i lehtë dhe elegant`
 },
 {
+  // ⚠ KONTROLLONI ÇMIMIN: 95,000 Lekë duket gabim (ndoshta 9,500?)
   name: "AIX Highfuture",
   price: 95000,
   img: "images/CategoryImages/SmartWatches/AIXHighfuture.jpg",
   category: "smartwatches",
-  description: `• Ekran 1.43" AMOLED, 466×466 px<br>• Çelik inox, Gorilla Glass<br>• Thirrje Bluetooth<br>• Monitorim zemre, SpO₂, gjumë<br>• 100+ modë sportive, bateri deri 10 ditë<br>• Rezistencë ndaj ujit 1ATM<br>• Kompatibil me Android dhe iOS`
+  description: `• Ekran 1.43" AMOLED, 466×466 px<br>• Çelik inox, Gorilla Glass<br>• Thirrje Bluetooth<br>• Monitorim zemre, SpO₂, gjumë<br>• 100+ mode sportive, bateri deri 10 ditë<br>• Rezistencë ndaj ujit 1ATM<br>• Kompatibil me Android dhe iOS`
 },
 {
   name: "XO H140",
@@ -1003,7 +1159,7 @@ const products = [
   price: 4900,
   img: "images/CategoryImages/SmartWatches/KieslectKRsmart.jpg",
   category: "smartwatches",
-  description: `• Ekran 1.32" Semi-AMOLED, 360×360 px<br>• Thirrje Bluetooth, asistent zëri AI<br>• 70+ modë sportive<br>• Monitorim zemre, stres<br>• Karikim magnetik deri 3 ditë përdorim<br>• Kompatibil me Android dhe iOS`
+  description: `• Ekran 1.32" Semi-AMOLED, 360×360 px<br>• Thirrje Bluetooth, asistent zëri AI<br>• 70+ mode sportive<br>• Monitorim zemre, stres<br>• Karikim magnetik deri 3 ditë përdorim<br>• Kompatibil me Android dhe iOS`
 },
 {
   name: "Telzeal TC41",
@@ -1017,9 +1173,10 @@ const products = [
   price: 10500,
   img: "images/CategoryImages/SmartWatches/KIESLECTLORA2.jpg",
   category: "smartwatches",
-  description: `• Ekran 1.3" AMOLED, 360×360 px<br>• Thirrje Bluetooth 5.2<br>• Monitorim zemre, SpO₂, gjumë, stres<br>• Funksione shëndeti femëror<br>• 100+ modë sportive<br>• Dizajn alumini: ari, rozë, vjollcë`
-},        
-                           //BoxMusic//
+  description: `• Ekran 1.3" AMOLED, 360×360 px<br>• Thirrje Bluetooth 5.2<br>• Monitorim zemre, SpO₂, gjumë, stres<br>• Funksione shëndeti femëror<br>• 100+ mode sportive<br>• Dizajn alumini: ari, rozë, vjollcë`
+},
+
+  //Altoparlantë Bluetooth//
 {
   name: "Moxom MX-SK42",
   price: 3500,
@@ -1034,7 +1191,8 @@ const products = [
   category: "musicboxes",
   description: `• Bluetooth 5.1, diapazon 10 m<br>• Fuqi 40W (2x20W)<br>• Dritë LED RGB, efekt festiv<br>• Mikrofon wireless për karaoke<br>• Bateri 3600mAh, 2–3 orë përdorim<br>• Përmasa 32x29.7x62.2 cm, peshë 6.15 kg`
 },
-                //AKSESORE//
+
+  //Aksesorët//
 {
   name: "Samsung 25W Super Fast Charger",
   price: 1000,
@@ -1043,11 +1201,11 @@ const products = [
   description: `• Fuqi 25W, ngarkim i shpejtë PD 3.0<br>• USB-C me kabllo Type-C<br>• Për Galaxy S21/S22/S23/S24/S25<br>• Mbrojtje nga mbinxehja dhe mbingarkesa<br>• Ngarkon 50% në rreth 30 minuta`
 },
 {
-  name: "Apple 25W USB‑C Power Adapter",
+  name: "Apple 20W USB‑C Power Adapter",
   price: 1000,
   img: "images/CategoryImages/aksesore/AppleUSBC.jpg",
   category: "accessories",
-  description: `• Fuqi 25W, ngarkim i shpejtë PD 3.0<br>• Për iPhone 13/14/15/16<br>• Ngarkon deri 50% për 25–30 minuta<br>• Certifikuar MFi, dizajn kompakt`
+  description: `• Fuqi 20W, ngarkim i shpejtë USB-C PD<br>• Për iPhone 12/13/14/15/16<br>• Ngarkon deri 50% për rreth 30 minuta<br>• Dizajn kompakt`
 },
 {
   name: "Samsung Type-C Cable",
@@ -1061,286 +1219,382 @@ const products = [
   price: 1000,
   img: "images/CategoryImages/aksesore/AppleUsb.jpg",
   category: "accessories",
-  description: `• USB-C në Lightning<br>• Fast Charging (deri 20W+)<br>• Transferim të dhënash të shpejtë<br>• Gjatësi 1m ose 2m<br>• Certifikuar MFi (Made for iPhone)`
+  description: `• USB-C në Lightning<br>• Ngarkim i shpejtë (deri 20W)<br>• Transferim të dhënash<br>• Gjatësi 1m ose 2m<br>• Certifikuar MFi (Made for iPhone)`
 }
 ];
 
+/* =====================================================================
+   KODI I FAQES
+   ===================================================================== */
+const CATEGORIES = {
+  telephones:   "Telefonat",
+  tablets:      "Tabletët",
+  laptops:      "Laptopët",
+  scooters:     "Skuterat",
+  smartwatches: "Orët Inteligjente",
+  musicboxes:   "Altoparlantë Bluetooth",
+  accessories:  "Aksesorët"
+};
 
-    // DOM elements
-    const productsList = document.getElementById('products-list');
-    const basketBody = document.getElementById('basket-body');
-    const basketTotal = document.getElementById('basket-total');
-    const basketCount = document.getElementById('basket-count');
-    const checkoutBtn = document.getElementById('checkout-btn');
-    const emptyBasket = document.getElementById('empty-basket');
-    let currentCategory = null;
-    let filteredSearch = "";
+// ID unike për çdo produkt, e nxjerrë nga emri
+function slugify(text) {
+  return text.toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+function stripTags(html) {
+  return html.replace(/<[^>]*>/g, ' ');
+}
+function normalizeSearch(text) {
+  return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '');
+}
 
-    
-    // Initialize page
-    // Initialize page with optional category from URL hash
-document.addEventListener('DOMContentLoaded', () => {
-  // Get the hash from URL (like #telephones)
-  const hash = window.location.hash.substring(1).toLowerCase(); // remove "#" and lowercase it
-  const validCategories = ["telephones", "tablets", "scooters","laptops","musicboxes","smartwatches","accessories"]; // Add all your category names here
-
-  if (validCategories.includes(hash)) {
-    renderProducts(hash); // Only show products in this category
-  } else {
-    renderProducts(); // Show all products
-  }
-
-  updateBasketDisplay();
+products.forEach(p => {
+  p.id = slugify(p.name);
+  p.searchText = normalizeSearch(p.name + ' ' + stripTags(p.description || ''));
+});
+const productById = new Map();
+products.forEach(p => {
+  if (productById.has(p.id)) console.warn('Emër i dyfishtë produkti:', p.name, '– jepini një emër unik.');
+  productById.set(p.id, p);
 });
 
+// Elementet e faqes
+const productsList   = document.getElementById('products-list');
+const basketBody     = document.getElementById('basket-body');
+const basketTotal    = document.getElementById('basket-total');
+const basketCount    = document.getElementById('basket-count');
+const checkoutBtn    = document.getElementById('checkout-btn');
+const emptyBasket    = document.getElementById('empty-basket');
+const basketTableWrap = document.getElementById('basket-table-wrap');
+const resultsCount   = document.getElementById('results-count');
+const searchBar      = document.getElementById('searchBar');
 
-    // Render products to the page
-    function renderProducts(category = null) {
-      currentCategory = category;
-      productsList.innerHTML = "";
+let currentCategory = null;
+let searchTerm = '';
 
-      const searchNormalized = filteredSearch.toLowerCase().replace(/\s+/g, "");
+// ---------- Ndihmëse ----------
+function formatPrice(price) {
+  return Math.round(price).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' Lekë';
+}
 
-      const filteredProducts = products.filter(p => {
-        const nameNormalized = p.name.toLowerCase().replace(/\s+/g, "");
-        const descNormalized = p.description?.toLowerCase().replace(/\s+/g, "") || "";
-        const matchesCategory = !category || p.category === category;
-        const matchesSearch = nameNormalized.includes(searchNormalized) || descNormalized.includes(searchNormalized);
-        return matchesCategory && matchesSearch;
-      });
+function showToast(message, type = 'success') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = 'toast' + (type === 'error' ? ' error' : '');
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
 
-      if (filteredProducts.length === 0) {
-        productsList.innerHTML = `<p style="text-align:center; padding:2rem; color:#666;">Nuk u gjetën produkte.</p>`;
-        return;
-      }
+// ---------- Shporta (localStorage) ----------
+function getBasket() {
+  let data;
+  try {
+    data = JSON.parse(localStorage.getItem('basket'));
+  } catch (e) {
+    data = null;
+  }
+  if (!Array.isArray(data)) return [];
 
-      filteredProducts.forEach((product, idx) => {
-        const card = document.createElement('div');
-        card.className = "product-card";
-        card.innerHTML = `
-          <img src="${product.img}" alt="${product.name}" />
-          <h3>${product.name}</h3>
-          <p>${product.description || ''}</p>
-          <p class="product-price">${formatPrice(product.price)} Lek</p>
-          <label>
-            <input type="checkbox" name="selectProduct" value="${idx}">
-            Përzgjidh
-          </label>
-          <button class="buy-btn" onclick="addToBasket('${product.name}', ${product.price})">Shto në Shportë</button>
-        `;
-        productsList.appendChild(card);
-      });
+  return data
+    .filter(item => item && item.name)
+    .map(item => {
+      // Shportat e vjetra nuk kishin "id" – e gjejmë sipas emrit
+      const id = item.id || (products.find(p => p.name === item.name) || {}).id || slugify(String(item.name));
+      const product = productById.get(id);
+      return {
+        id,
+        name: product ? product.name : String(item.name),
+        price: product ? product.price : (Number(item.price) || 0), // gjithmonë çmimi aktual
+        img: product ? product.img : (item.img || ''),
+        qty: Math.max(0, Math.floor(Number(item.qty) || 0))
+      };
+    })
+    .filter(item => item.qty > 0);
+}
+
+function saveBasket(basket) {
+  try {
+    localStorage.setItem('basket', JSON.stringify(basket));
+  } catch (e) {
+    showToast('Shporta nuk mund të ruhet në këtë shfletues.', 'error');
+  }
+}
+
+function addToBasket(id, { silent = false } = {}) {
+  const product = productById.get(id);
+  if (!product) return false;
+
+  const basket = getBasket();
+  const existing = basket.find(item => item.id === id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    basket.push({ id, name: product.name, price: product.price, img: product.img, qty: 1 });
+  }
+  saveBasket(basket);
+  updateBasketDisplay();
+  if (!silent) showToast(`${product.name} u shtua në shportë!`);
+  return true;
+}
+
+function addSelectedToBasket() {
+  const selected = document.querySelectorAll('input[name="selectProduct"]:checked');
+  if (selected.length === 0) {
+    showToast('Ju lutem përzgjidhni të paktën një produkt.', 'error');
+    return;
+  }
+  let added = 0;
+  selected.forEach(input => {
+    if (addToBasket(input.value, { silent: true })) added++;
+  });
+  clearSelections();
+  showToast(added === 1 ? '1 produkt u shtua në shportë!' : `${added} produkte u shtuan në shportë!`);
+}
+
+function clearSelections() {
+  document.querySelectorAll('input[name="selectProduct"]').forEach(input => {
+    input.checked = false;
+    input.closest('.product-card').classList.remove('selected');
+  });
+}
+
+function updateQuantity(index, change) {
+  const basket = getBasket();
+  if (!basket[index]) return;
+  basket[index].qty += change;
+  if (basket[index].qty < 1) basket.splice(index, 1);
+  saveBasket(basket);
+  updateBasketDisplay();
+}
+
+function removeFromBasket(index) {
+  const basket = getBasket();
+  if (!basket[index]) return;
+  basket.splice(index, 1);
+  saveBasket(basket);
+  updateBasketDisplay();
+}
+
+function updateBasketDisplay() {
+  const basket = getBasket();
+  basketBody.innerHTML = '';
+
+  const itemCount = basket.reduce((sum, item) => sum + item.qty, 0);
+  basketCount.textContent = itemCount;
+
+  if (basket.length === 0) {
+    emptyBasket.hidden = false;
+    basketTableWrap.hidden = true;
+    checkoutBtn.hidden = true;
+    basketTotal.textContent = formatPrice(0);
+    return;
+  }
+
+  emptyBasket.hidden = true;
+  basketTableWrap.hidden = false;
+  checkoutBtn.hidden = false;
+
+  let total = 0;
+  basket.forEach((item, index) => {
+    const subtotal = item.price * item.qty;
+    total += subtotal;
+
+    const row = document.createElement('tr');
+
+    // Produkti
+    const tdName = document.createElement('td');
+    const wrap = document.createElement('div');
+    wrap.className = 'basket-item';
+    if (item.img) {
+      const img = document.createElement('img');
+      img.src = item.img;
+      img.alt = '';
+      img.loading = 'lazy';
+      wrap.appendChild(img);
     }
+    const name = document.createElement('span');
+    name.textContent = item.name;
+    wrap.appendChild(name);
+    tdName.appendChild(wrap);
 
-    // Filter products based on search input
-    function filterProducts() {
-      const searchInput = document.getElementById("searchBar");
-      filteredSearch = searchInput.value.trim();
-      renderProducts(currentCategory);
-    }
+    // Çmimi
+    const tdPrice = document.createElement('td');
+    tdPrice.className = 'num';
+    tdPrice.textContent = formatPrice(item.price);
 
-    // Format price with thousands separator
-    function formatPrice(price) {
-      return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    }
+    // Sasia
+    const tdQty = document.createElement('td');
+    const qtyCtrl = document.createElement('div');
+    qtyCtrl.className = 'qty-control';
+    qtyCtrl.innerHTML = `
+      <button type="button" class="qty-btn" data-action="dec" data-index="${index}" aria-label="Pakëso sasinë">−</button>
+      <span class="qty-value">${item.qty}</span>
+      <button type="button" class="qty-btn" data-action="inc" data-index="${index}" aria-label="Shto sasinë">+</button>`;
+    tdQty.appendChild(qtyCtrl);
 
-    // Add a single product to basket
-    function addToBasket(productName, price) {
-      let basket = JSON.parse(localStorage.getItem('basket')) || [];
-      const existingItem = basket.find(item => item.name === productName);
-      
-      if (existingItem) {
-        existingItem.qty += 1;
-      } else {
-        const product = products.find(p => p.name === productName);
-        basket.push({ 
-          name: productName, 
-          qty: 1, 
-          price: price,
-          img: product.img
-        });
-      }
-    
-      localStorage.setItem('basket', JSON.stringify(basket));
-      updateBasketDisplay();
-      
-      // Show confirmation
-      const confirmation = document.createElement('div');
-      confirmation.innerHTML = `${productName} u shtua në shportë!`;
-      confirmation.style.cssText = `
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        background: var(--accent);
-        color: white;
-        padding: 10px 20px;
-        border-radius: 5px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        z-index: 1000;
-        animation: fadeInOut 3s forwards;
-      `;
-      document.body.appendChild(confirmation);
-      
-      setTimeout(() => {
-        document.body.removeChild(confirmation);
-      }, 3000);
-    }
+    // Nëntotali
+    const tdSub = document.createElement('td');
+    tdSub.className = 'num';
+    tdSub.textContent = formatPrice(subtotal);
 
-    // Add multiple selected products to basket
-    function addSelectedToBasket() {
-      let basket = JSON.parse(localStorage.getItem('basket')) || [];
-      const selected = document.querySelectorAll('input[name="selectProduct"]:checked');
-      
-      if (selected.length === 0) {
-        alert("Ju lutem përzgjidhni të paktën një produkt.");
-        return;
-      }
-      
-      selected.forEach(input => {
-        const product = products[parseInt(input.value)];
-        const existingItem = basket.find(item => item.name === product.name);
-        
-        if (existingItem) {
-          existingItem.qty += 1;
-        } else {
-          basket.push({ 
-            name: product.name, 
-            qty: 1, 
-            price: product.price,
-            img: product.img
-          });
-        }
-      });
-      
-      localStorage.setItem('basket', JSON.stringify(basket));
-      updateBasketDisplay();
-      clearSelections();
-    }
+    // Hiq
+    const tdAct = document.createElement('td');
+    tdAct.innerHTML = `<button type="button" class="remove-btn" data-action="remove" data-index="${index}">Hiq</button>`;
 
-    // Clear all selections
-    function clearSelections() {
-      document.querySelectorAll('input[name="selectProduct"]').forEach(input => input.checked = false);
-    }
+    row.append(tdName, tdPrice, tdQty, tdSub, tdAct);
+    basketBody.appendChild(row);
+  });
 
-    // Update basket display
-    function updateBasketDisplay() {
-      const basket = JSON.parse(localStorage.getItem('basket')) || [];
-      basketBody.innerHTML = '';
-      
-      if (basket.length === 0) {
-        emptyBasket.style.display = 'block';
-        basketTotal.textContent = '0 Lek';
-        basketCount.textContent = '0';
-        checkoutBtn.style.display = 'none';
-        return;
-      }
-      
-      emptyBasket.style.display = 'none';
-      checkoutBtn.style.display = 'block';
-      
-      let total = 0;
-      let itemCount = 0;
-      
-      basket.forEach((item, index) => {
-        const subtotal = item.price * item.qty;
-        total += subtotal;
-        itemCount += item.qty;
-        
-        const row = document.createElement('tr');
-        row.innerHTML = `
-          <td>
-            <div style="display:flex; align-items:center; gap:10px;">
-              <img src="${item.img}" alt="${item.name}" style="width:50px; height:50px; object-fit:cover; border-radius:5px;">
-              ${item.name}
-            </div>
-          </td>
-          <td>${formatPrice(item.price)} Lek</td>
-          <td>
-            <div class="qty-control">
-              <button class="qty-btn" onclick="updateQuantity(${index}, -1)">-</button>
-              ${item.qty}
-              <button class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
-            </div>
-          </td>
-          <td>${formatPrice(subtotal)} Lek</td>
-          <td><button class="remove-btn" onclick="removeFromBasket(${index})">Hiq</button></td>
-        `;
-        basketBody.appendChild(row);
-      });
-      
-      basketTotal.textContent = `${formatPrice(total)} Lek`;
-      basketCount.textContent = itemCount;
-    }
+  basketTotal.textContent = formatPrice(total);
+}
 
-    // Update item quantity
-    function updateQuantity(index, change) {
-      let basket = JSON.parse(localStorage.getItem('basket')) || [];
-      
-      if (basket[index]) {
-        basket[index].qty += change;
-        
-        if (basket[index].qty < 1) {
-          basket.splice(index, 1);
-        }
-        
-        localStorage.setItem('basket', JSON.stringify(basket));
-        updateBasketDisplay();
-      }
-    }
+// ---------- Produktet ----------
+function renderCategoryFilters() {
+  const container = document.getElementById('category-filters');
+  container.innerHTML = '';
+  const entries = [[null, 'Të gjitha'], ...Object.entries(CATEGORIES)];
+  entries.forEach(([key, label]) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chip' + (key === currentCategory ? ' active' : '');
+    btn.textContent = label;
+    btn.setAttribute('aria-pressed', key === currentCategory ? 'true' : 'false');
+    btn.addEventListener('click', () => setCategory(key, true));
+    container.appendChild(btn);
+  });
+}
 
-    // Remove item from basket
-    function removeFromBasket(index) {
-      let basket = JSON.parse(localStorage.getItem('basket')) || [];
-      
-      if (basket[index]) {
-        basket.splice(index, 1);
-        localStorage.setItem('basket', JSON.stringify(basket));
-        updateBasketDisplay();
-      }
-    }
+function setCategory(category, updateUrl) {
+  currentCategory = category && CATEGORIES[category] ? category : null;
+  if (updateUrl) {
+    const url = currentCategory ? '#' + currentCategory : window.location.pathname + window.location.search;
+    history.replaceState(null, '', url);
+  }
+  renderCategoryFilters();
+  renderProducts();
+}
 
-    // Initialize checkout process
-    checkoutBtn.onclick = function() {
-      const basket = JSON.parse(localStorage.getItem('basket')) || [];
-      
-      if (basket.length === 0) {
-        alert("Shporta juaj është e zbrazët!");
-        return;
-      }
-      
-      // Create WhatsApp message
-      let message = "Përshëndetje, jam i interesuar për produktet e mëposhtme:\n\n";
-      let total = 0;
-      
-      basket.forEach(item => {
-        const subtotal = item.price * item.qty;
-        total += subtotal;
-        message += `- ${item.name} (Sasia: ${item.qty}, Çmimi: ${formatPrice(item.price)} Lek)\n`;
-      });
-      
-      message += `\nTotal: ${formatPrice(total)} Lek\n\nJu lutem më ktheni një përgjigje.`;
-      
-      // Encode message for WhatsApp
-      const encodedMessage = encodeURIComponent(message);
-      const phone = "355698199816";
-      const whatsappURL = `https://wa.me/${phone}?text=${encodedMessage}`;
-      
-      // Open WhatsApp
-      window.open(whatsappURL, '_blank');
-    };
+function renderProducts() {
+  productsList.innerHTML = '';
+  const term = normalizeSearch(searchTerm);
 
-    // CSS animations for notifications
-    const style = document.createElement('style');
-    style.innerHTML = `
-      @keyframes fadeInOut {
-        0% { opacity: 0; transform: translateY(20px); }
-        10% { opacity: 1; transform: translateY(0); }
-        90% { opacity: 1; transform: translateY(0); }
-        100% { opacity: 0; transform: translateY(20px); }
-      }
-    `;
-    document.head.appendChild(style);
+  const filtered = products.filter(p =>
+    (!currentCategory || p.category === currentCategory) &&
+    (!term || p.searchText.includes(term))
+  );
+
+  resultsCount.textContent = filtered.length === 1 ? '1 produkt' : `${filtered.length} produkte`;
+
+  if (filtered.length === 0) {
+    const p = document.createElement('p');
+    p.className = 'no-results';
+    p.textContent = 'Nuk u gjetën produkte.';
+    productsList.appendChild(p);
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  filtered.forEach(product => {
+    const card = document.createElement('article');
+    card.className = 'product-card';
+
+    const img = document.createElement('img');
+    img.src = product.img;
+    img.alt = product.name;
+    img.loading = 'lazy';
+
+    const h3 = document.createElement('h3');
+    h3.textContent = product.name;
+
+    const desc = document.createElement('p');
+    desc.className = 'product-desc';
+    desc.innerHTML = product.description || ''; // përshkrimet janë shkruar nga ju, përmbajnë <br>
+
+    const price = document.createElement('p');
+    price.className = 'product-price';
+    price.textContent = formatPrice(product.price);
+
+    const label = document.createElement('label');
+    label.className = 'select-label';
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.name = 'selectProduct';
+    checkbox.value = product.id; // ID e produktit, jo pozicioni në listë
+    checkbox.addEventListener('change', () => card.classList.toggle('selected', checkbox.checked));
+    label.append(checkbox, document.createTextNode('Përzgjidh'));
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'buy-btn';
+    btn.textContent = 'Shto në Shportë';
+    btn.addEventListener('click', () => addToBasket(product.id));
+
+    card.append(img, h3, desc, price, label, btn);
+    fragment.appendChild(card);
+  });
+  productsList.appendChild(fragment);
+}
+
+// ---------- Kategoria nga URL (#telephones, #tablets, ...) ----------
+function applyHash() {
+  const hash = decodeURIComponent(window.location.hash.substring(1)).toLowerCase();
+  if (CATEGORIES[hash]) {
+    setCategory(hash, false);
+  } else if (hash === 'b-container') {
+    // Pasi produktet shfaqen, faqja zgjatet – rrëshqit sërish te shporta
+    requestAnimationFrame(() => document.getElementById('b-container').scrollIntoView());
+  }
+}
+
+function updateHeaderHeight() {
+  const header = document.querySelector('header');
+  if (header) document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+}
+
+// ---------- Nisja ----------
+document.addEventListener('DOMContentLoaded', () => {
+  renderCategoryFilters();
+  renderProducts();
+  updateBasketDisplay();
+  applyHash();
+  updateHeaderHeight();
+
+  window.addEventListener('hashchange', applyHash);
+  window.addEventListener('resize', updateHeaderHeight);
+
+  let searchTimer;
+  searchBar.addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      searchTerm = searchBar.value.trim();
+      renderProducts();
+    }, 150);
+  });
+
+  document.getElementById('add-selected-btn').addEventListener('click', addSelectedToBasket);
+  document.getElementById('clear-selected-btn').addEventListener('click', clearSelections);
+
+  // Butonat +, −, Hiq në shportë
+  basketBody.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    const index = Number(btn.dataset.index);
+    if (btn.dataset.action === 'inc') updateQuantity(index, 1);
+    if (btn.dataset.action === 'dec') updateQuantity(index, -1);
+    if (btn.dataset.action === 'remove') removeFromBasket(index);
+  });
+
+  document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  document.getElementById('year').textContent = new Date().getFullYear();
+});
+
+// Shporta e ndryshuar në një skedë tjetër
+window.addEventListener('storage', e => {
+  if (e.key === 'basket') updateBasketDisplay();
+});
   </script>
 </body>
 </html>
-
